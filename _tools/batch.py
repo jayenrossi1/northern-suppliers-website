@@ -69,19 +69,48 @@ def needed(P):
         return (ease(p), g, b, (p.get('brand') or 'zzz').lower(), p['name'].lower())
     return sorted(need, key=key)
 
+COLOURS = ['black', 'white', 'red', 'blue', 'green', 'yellow', 'orange', 'purple', 'pink', 'grey', 'silver', 'gold', 'navy blue', 'teal',
+           'champagne', 'sage', 'mint', 'lavender', 'aqua', 'brown', 'clear', 'denim', 'ebony', 'graphite']
+CODE_BRANDS = ['Bakemaster', 'Avanti', 'Pyrolux', 'Scanpan', 'Typhoon', 'Chasseur', 'Glasslock', 'Joie', 'OXO', 'Brabantia', 'Gefu', 'Prepara',
+               'Edge Master', 'ChefTech', 'Wilkie Brothers', 'Peer Sorensen', 'Cuisinart', 'Stanley', 'Kilner', 'Bohemia', 'Swissmar']
+
+def search_words(p):
+    """Words to paste into Google Images so the exact product comes up first: brand, maker's code, name, colour."""
+    brand = p.get('brand') or ''; name = p['name']; sku = (p.get('sku') or '').strip(); desc = (p.get('desc') or '').lower()
+    rest = name[len(brand):].strip(' -,') if brand and name.lower().startswith(brand.lower()) else name
+    rest = re.sub(r'\bPC\b', 'perfect crust', rest)
+    col = next((c for c in COLOURS if re.search(r'(^|, )' + c + r'(,|$)', desc) and c not in name.lower()), '')
+    if p['type'] == 'Dolphin parts and accessories':
+        return ' '.join(x for x in ['Maytronics Dolphin', sku, re.sub(r'^Dolphin ', '', name), 'spare part'] if x)
+    if brand == 'Victorinox':
+        code = re.sub(r'\.C1$', '', sku)
+        return ' '.join(x for x in ['Victorinox', code if re.match(r'^\d\.\d{4}', code) else '', rest, col] if x)
+    if brand == 'Paw':
+        return name.replace(',', '') + ' paper napkins'
+    code = sku if brand in CODE_BRANDS and re.fullmatch(r'\d{4,6}', sku) else ''
+    return ' '.join(x for x in [brand, code, rest, col] if x)
+
 def xlsx(P, out):
     import openpyxl
+    from urllib.parse import quote_plus
     from openpyxl.styles import Font, PatternFill, Alignment
+    bcp = os.path.join(ROOT, '_tools', 'barcodes.json')
+    BAR = json.load(open(bcp)) if os.path.exists(bcp) else {}
+    G = 'https://www.google.com/search?tbm=isch&udm=2&q='
     wb = openpyxl.Workbook(); ws = wb.active; ws.title = 'Photos needed'
-    ws.append(['#', 'How easy', 'Group', 'Brand', 'Product', 'Pack / details', 'SKU', 'Product ID', 'Sent?'])
+    ws.append(['#', 'How easy', 'Group', 'Product', 'Search words (copy into Google Images)', 'Click to search', 'Barcode search', 'Pack / details', 'SKU', 'Product ID', 'Sent?'])
     label = {1: 'Easy', 2: 'Medium', 3: 'Hard'}; fill = {1: 'D9F2D9', 2: 'FFF2CC', 3: 'F8D7DA'}
-    rows = needed(P)
+    rows = needed(P); link = Font(color='0563C1', underline='single')
     for n, p in enumerate(rows, 1):
-        e = ease(p)
-        ws.append([n, label[e], p['type'], p.get('brand') or '', p['name'], p['desc'], p['sku'], p['pid'], None])
+        e = ease(p); q = search_words(p); bc = BAR.get(str(p['pid']), '')
+        ws.append([n, label[e], p['type'], p['name'], q, 'Search', 'Barcode' if bc else '', p['desc'], p['sku'], p['pid'], None])
         ws.cell(row=n + 1, column=2).fill = PatternFill('solid', fgColor=fill[e])
-    for c in ws[1]: c.font = Font(bold=True, color='FFFFFF'); c.fill = PatternFill('solid', fgColor='0B2A5C')
-    for col, w in zip('ABCDEFGHI', [6, 10, 28, 18, 60, 36, 16, 12, 8]): ws.column_dimensions[col].width = w
+        c = ws.cell(row=n + 1, column=6); c.hyperlink = G + quote_plus(q); c.font = link
+        if bc:
+            c = ws.cell(row=n + 1, column=7); c.hyperlink = G + quote_plus(bc); c.font = link
+    for c in ws[1]: c.font = Font(bold=True, color='FFFFFF'); c.fill = PatternFill('solid', fgColor='0B2A5C'); c.alignment = Alignment(wrap_text=True, vertical='center')
+    for col, w in zip('ABCDEFGHIJK', [6, 10, 24, 52, 58, 12, 12, 30, 16, 12, 8]): ws.column_dimensions[col].width = w
+    ws.row_dimensions[1].height = 32
     ws.freeze_panes = 'A2'; ws.auto_filter.ref = ws.dimensions
     # one line per group, in the same order, so the size of each job is clear
     ws2 = wb.create_sheet('Groups'); ws2.append(['How easy', 'Group', 'Photos needed', 'Starts at row #'])
