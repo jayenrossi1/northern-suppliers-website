@@ -100,18 +100,24 @@ def xlsx(P, out):
     wb = openpyxl.Workbook(); ws = wb.active; ws.title = 'Photos needed'
     ws.append(['#', 'How easy', 'Group', 'Product', 'Search words (copy into Google Images)', 'Click to search', 'Barcode search', 'Pack / details', 'SKU', 'Product ID', 'Sent?'])
     label = {1: 'Easy', 2: 'Medium', 3: 'Hard'}; fill = {1: 'D9F2D9', 2: 'FFF2CC', 3: 'F8D7DA'}
-    rows = needed(P); link = Font(color='0563C1', underline='single')
-    for n, p in enumerate(rows, 1):
-        e = ease(p); q = search_words(p); bc = BAR.get(str(p['pid']), '')
-        ws.append([n, label[e], p['type'], p['name'], q, 'Search', 'Barcode' if bc else '', p['desc'], p['sku'], p['pid'], None])
-        ws.cell(row=n + 1, column=2).fill = PatternFill('solid', fgColor=fill[e])
-        c = ws.cell(row=n + 1, column=6); c.hyperlink = G + quote_plus(q); c.font = link
-        if bc:
-            c = ws.cell(row=n + 1, column=7); c.hyperlink = G + quote_plus(bc); c.font = link
-    for c in ws[1]: c.font = Font(bold=True, color='FFFFFF'); c.fill = PatternFill('solid', fgColor='0B2A5C'); c.alignment = Alignment(wrap_text=True, vertical='center')
-    for col, w in zip('ABCDEFGHIJK', [6, 10, 24, 52, 58, 12, 12, 30, 16, 12, 8]): ws.column_dimensions[col].width = w
-    ws.row_dimensions[1].height = 32
-    ws.freeze_panes = 'A2'; ws.auto_filter.ref = ws.dimensions
+    lp = os.path.join(ROOT, '_tools', 'later.json')
+    LATER = set(json.load(open(lp))) if os.path.exists(lp) else set()   # product IDs set aside to come back to
+    allrows = needed(P); link = Font(color='0563C1', underline='single')
+    rows = [p for p in allrows if p['pid'] not in LATER]; later = [p for p in allrows if p['pid'] in LATER]
+    HEAD = [c.value for c in ws[1]]
+    def fill_sheet(ws, rows):
+      for n, p in enumerate(rows, 1):
+          e = ease(p); q = search_words(p); bc = BAR.get(str(p['pid']), '')
+          ws.append([n, label[e], p['type'], p['name'], q, 'Search', 'Barcode' if bc else '', p['desc'], p['sku'], p['pid'], None])
+          ws.cell(row=n + 1, column=2).fill = PatternFill('solid', fgColor=fill[e])
+          c = ws.cell(row=n + 1, column=6); c.hyperlink = G + quote_plus(q); c.font = link
+          if bc:
+              c = ws.cell(row=n + 1, column=7); c.hyperlink = G + quote_plus(bc); c.font = link
+      for c in ws[1]: c.font = Font(bold=True, color='FFFFFF'); c.fill = PatternFill('solid', fgColor='0B2A5C'); c.alignment = Alignment(wrap_text=True, vertical='center')
+      for col, w in zip('ABCDEFGHIJK', [6, 10, 24, 52, 58, 12, 12, 30, 16, 12, 8]): ws.column_dimensions[col].width = w
+      ws.row_dimensions[1].height = 32
+      ws.freeze_panes = 'A2'; ws.auto_filter.ref = ws.dimensions
+    fill_sheet(ws, rows)
     # one line per group, in the same order, so the size of each job is clear
     ws2 = wb.create_sheet('Groups'); ws2.append(['How easy', 'Group', 'Photos needed', 'Starts at row #'])
     seen = {}
@@ -124,7 +130,11 @@ def xlsx(P, out):
     ws2.append(['', 'Total', len(rows), ''])
     for c in ws2[1]: c.font = Font(bold=True, color='FFFFFF'); c.fill = PatternFill('solid', fgColor='0B2A5C')
     for col, w in zip('ABCD', [10, 30, 15, 16]): ws2.column_dimensions[col].width = w
-    ws2.freeze_panes = 'A2'; wb.save(out)
+    ws2.freeze_panes = 'A2'
+    if later:
+        ws2.insert_rows(ws2.max_row + 1); ws2.append(['', 'Set aside (Come back later sheet)', len(later), ''])
+        ws3 = wb.create_sheet('Come back later'); ws3.append(HEAD); fill_sheet(ws3, later)
+    wb.save(out)
 
 def main():
     jobs = json.loads(sys.argv[1]); out = sys.argv[2] if len(sys.argv) > 2 else None
