@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Order sheet | Northern Suppliers</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<style>
+/* Staff tool: paste a website order email on the left, get a print-ready A4 order sheet on the right.
+   Nothing is stored or sent. Print styles hide the tool and leave only the sheet. */
+@font-face{font-family:"Poppins";src:url(fonts/poppins-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Poppins";src:url(fonts/poppins-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Poppins";src:url(fonts/poppins-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--navy:#0d2a5c;--deep:#061534;--gold:#f0a81a;--ink:#14213a;--mute:#55627d;--line:#c5cddc;--paper:#fff;--desk:#e9edf5;
+  --font:"Poppins","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--desk);color:var(--ink);font:15px/1.5 var(--font)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.page{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:28px;max-width:1320px;margin:0 auto;padding:24px 20px 48px;align-items:start}
+
+/* tool column */
+.tool{position:sticky;top:20px;background:var(--navy);color:#fff;border-radius:16px;padding:22px}
+.tool-head{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.tool-head img{width:56px;height:56px;flex:none}
+.tool h1{font-size:22px;line-height:1.2;margin:0;font-weight:700}
+.tool-head p{margin:2px 0 0;color:#d6e1f5;font-size:14px}
+.how{margin:0 0 16px;padding-left:20px;color:#e8eefb;font-size:14px}
+.how li{margin:4px 0}
+kbd{font:inherit;font-weight:600;background:rgba(255,255,255,.14);border-radius:5px;padding:1px 6px;white-space:nowrap}
+.tool label.lab{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+textarea{display:block;width:100%;height:230px;resize:vertical;font:13px/1.45 ui-monospace,Consolas,Menlo,monospace;color:var(--ink);background:#fff;border:2px solid transparent;border-radius:10px;padding:10px 12px}
+textarea:focus-visible{outline:3px solid var(--gold);outline-offset:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit;font-weight:600;font-size:14px;min-height:44px;padding:9px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;cursor:pointer}
+button:hover{background:rgba(255,255,255,.12)}
+button.primary{flex:1 1 100%;background:var(--gold);border-color:var(--gold);color:var(--deep);font-size:16px;min-height:50px}
+button.primary:hover{background:#ffbf3d}
+.chk{display:flex;gap:9px;align-items:center;margin-top:14px;font-size:14px;min-height:32px;cursor:pointer}
+.chk input{width:19px;height:19px;accent-color:var(--gold)}
+#status{margin:12px 0 0;font-size:14px;font-weight:600;color:#ffd166;min-height:21px}
+.fine{margin:10px 0 0;font-size:13px;color:#c9d6ef}
+
+/* sheet: real A4 size on screen so what you see is what prints */
+.stage{overflow-x:auto;padding-bottom:8px}
+.sheet{width:210mm;min-height:297mm;margin:0 auto;background:var(--paper);color:#111827;padding:13mm 14mm 12mm;box-shadow:0 2px 6px rgba(6,21,52,.12),0 24px 48px -18px rgba(6,21,52,.35);font-size:10.5pt;line-height:1.4;display:flex;flex-direction:column}
+.s-head{display:grid;grid-template-columns:25mm minmax(0,1fr) auto;gap:6mm;align-items:center}
+.s-logo{width:25mm;height:25mm;display:block}
+.s-title h2{font-size:22pt;line-height:1.05;margin:0;font-weight:700;color:var(--navy);letter-spacing:-.01em}
+.s-title p{margin:1.5mm 0 0;color:var(--mute);font-size:10pt}
+.s-store{text-align:right;font-size:9.5pt;line-height:1.45}
+.s-store b{display:block;font-size:12pt;font-weight:700;color:var(--navy)}
+.s-store span{display:block}
+.rule{display:flex;margin:5mm 0 5mm}
+.rule i{display:block;border-top:2.2pt solid var(--navy);flex:1}
+.rule i:first-child{flex:0 0 25mm;border-color:var(--gold)}
+.s-cust{display:grid;grid-template-columns:1fr 1fr;gap:2.2mm 10mm;margin:0 0 6mm}
+.s-cust div{display:grid;grid-template-columns:27mm minmax(0,1fr);align-items:baseline;border-bottom:.5pt solid var(--line);padding-bottom:1.3mm}
+.s-cust dt{font-size:8.5pt;color:var(--mute)}
+.s-cust dd{margin:0;font-weight:600;font-size:11pt;overflow-wrap:anywhere;min-height:5mm}
+.s-cust dd.big{font-size:13pt}
+table{width:100%;border-collapse:collapse;margin:0 0 6mm}
+thead{display:table-header-group}
+th{font-size:8.5pt;font-weight:600;color:var(--navy);text-align:left;padding:0 2mm 1.6mm;border-bottom:1.5pt solid var(--navy)}
+td{padding:2mm;border-bottom:.5pt solid var(--line);vertical-align:middle}
+tr{break-inside:avoid;page-break-inside:avoid}
+.c-tick{width:13mm;text-align:center;padding-left:0}
+.c-qty{width:13mm;text-align:center}
+.c-img{width:14mm;padding:1mm}
+.c-sku{width:34mm}
+.box{display:inline-block;width:6mm;height:6mm;border:1.2pt solid #111827;border-radius:.8mm;vertical-align:middle}
+td.c-qty{font-size:14pt;font-weight:700}
+td.c-img img{display:block;width:12mm;height:12mm;object-fit:contain}
+td.c-prod b{display:block;font-weight:600;font-size:11pt;line-height:1.25}
+td.c-prod small{display:block;color:var(--mute);font-size:9pt}
+td.c-sku{font-size:10pt;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+tr.blank td{height:11mm}
+.s-box{margin:0 0 6mm;break-inside:avoid;page-break-inside:avoid}
+.s-box h3,.s-sign span{font-size:8.5pt;font-weight:600;color:var(--navy);margin:0 0 1.5mm}
+#s-msg{margin:0;border:.5pt solid var(--line);border-radius:1.2mm;padding:2.5mm 3mm;white-space:pre-wrap;overflow-wrap:anywhere;min-height:10mm}
+.lines i{display:block;height:8.5mm;border-bottom:.5pt solid #8b95a9}
+.grow{flex:1 1 auto}
+.s-sign{display:grid;grid-template-columns:1.3fr 1.3fr 1fr;gap:9mm;break-inside:avoid;page-break-inside:avoid;margin-top:4mm}
+.s-sign div{display:grid;gap:8mm}
+.s-sign i{display:block;border-bottom:.8pt solid #111827}
+.s-foot{margin:5mm 0 0;font-size:8pt;color:var(--mute);display:flex;justify-content:space-between;gap:6mm}
+[contenteditable]{border-radius:3px}
+[contenteditable]:hover{background:#fff7e0}
+[contenteditable]:focus-visible{outline:2px solid var(--gold);background:#fff7e0}
+.nophotos .c-img{display:none}
+[hidden]{display:none!important}
+
+@media (max-width:1000px){.page{grid-template-columns:1fr}.tool{position:static}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+@page{size:A4;margin:12mm 14mm}
+@media print{
+  body{background:#fff}
+  .tool{display:none}
+  .page{display:block;max-width:none;margin:0;padding:0}
+  .stage{overflow:visible;padding:0}
+  .sheet{width:auto;min-height:270mm;box-shadow:none;margin:0;padding:0}
+  [contenteditable]:hover,[contenteditable]:focus-visible{background:none;outline:0}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <aside class="tool" aria-label="Make an order sheet">
+    <div class="tool-head">
+      <img src="logo-160.webp" alt="" width="56" height="56">
+      <div><h1>Order sheet</h1><p>Turn a website order email into a page you can print.</p></div>
+    </div>
+    <ol class="how">
+      <li>Open the order email. Click in the message, then press <kbd>Ctrl</kbd> + <kbd>A</kbd> and <kbd>Ctrl</kbd> + <kbd>C</kbd>.</li>
+      <li>Click in the box below and press <kbd>Ctrl</kbd> + <kbd>V</kbd>.</li>
+      <li>Check the sheet, then press Print.</li>
+    </ol>
+    <label class="lab" for="src">Order email</label>
+    <textarea id="src" spellcheck="false" placeholder="Paste the order email here"></textarea>
+    <div class="btns">
+      <button type="button" class="primary" id="print">Print order sheet</button>
+      <button type="button" id="example">Show an example</button>
+      <button type="button" id="clear">Clear</button>
+    </div>
+    <label class="chk" for="photos"><input type="checkbox" id="photos" checked> Show product photos</label>
+    <p id="status" role="status"></p>
+    <p class="fine">Nothing you paste here is saved or sent anywhere. It stays on this computer. You can click any detail on the sheet to fix it before printing.</p>
+  </aside>
+
+  <div class="stage">
+    <article class="sheet" id="sheet" aria-label="Order sheet preview">
+      <header class="s-head">
+        <img class="s-logo" src="logo.webp" alt="Northern Suppliers" width="640" height="640">
+        <div class="s-title"><h2 id="s-kind">Website order</h2><p id="s-count"></p></div>
+        <div class="s-store"><b id="s-storename"></b><span id="s-store1"></span><span id="s-store2"></span></div>
+      </header>
+      <div class="rule" aria-hidden="true"><i></i><i></i></div>
+
+      <dl class="s-cust">
+        <div><dt>Name</dt><dd class="big" id="s-name" contenteditable="true"></dd></div>
+        <div><dt>Phone</dt><dd class="big" id="s-phone" contenteditable="true"></dd></div>
+        <div><dt>Business</dt><dd id="s-biz" contenteditable="true"></dd></div>
+        <div><dt>Email</dt><dd id="s-email" contenteditable="true"></dd></div>
+        <div><dt>Trade account</dt><dd id="s-trade" contenteditable="true"></dd></div>
+        <div><dt>Received</dt><dd id="s-date" contenteditable="true"></dd></div>
+      </dl>
+
+      <table id="s-table">
+        <thead><tr><th class="c-tick">Picked</th><th class="c-qty">Qty</th><th class="c-img"></th><th>Product</th><th class="c-sku">SKU</th></tr></thead>
+        <tbody id="s-rows"></tbody>
+      </table>
+
+      <section class="s-box" id="s-msgbox">
+        <h3 id="s-msgtitle">Customer's notes</h3>
+        <p id="s-msg" contenteditable="true"></p>
+      </section>
+
+      <section class="s-box">
+        <h3>Store notes</h3>
+        <div class="lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </section>
+
+      <div class="grow"></div>
+
+      <footer>
+        <div class="s-sign">
+          <div><span>Picked by</span><i></i></div>
+          <div><span>Checked by</span><i></i></div>
+          <div><span>Date</span><i></i></div>
+        </div>
+        <p class="s-foot"><span>Northern Suppliers Pty Ltd. Price and stock confirmed with the customer before collection.</span><span>northernsuppliers.net.au</span></p>
+      </footer>
+    </article>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $=function(id){ return document.getElementById(id); };
+  var STORES={
+    'mareeba':{name:'Mareeba',addr:'80-88 Byrnes Street, Mareeba',phone:'(07) 4092 2392'},
+    'atherton':{name:'Atherton',addr:'33 Mabel Street, Atherton',phone:'(07) 4091 7900'}
+  };
+  var FIELD=/^(name|business|phone|email|store|trade account|trade_account|enquiry|topic|about|attachment to follow by email|attachment|message)\s*:\s*(.*)$/i;
+  var KEY={'name':'name','business':'biz','phone':'phone','email':'email','store':'store','trade account':'trade','trade_account':'trade','enquiry':'topic','topic':'topic','about':'topic','attachment to follow by email':'file','attachment':'file'};
+
+  /* "Name (pack details) SKU 123 ID 456" -> parts. Typed-in items have no SKU and come through whole. */
+  function parseItem(rest){
+    var o={name:rest,desc:'',sku:'',pid:''},m;
+    if((m=rest.match(/^(.*)\s+ID\s+(\d+)\s*$/))){ rest=m[1]; o.pid=m[2]; }
+    if((m=rest.match(/^(.*)\s+SKU\s+(.+?)\s*$/))){ rest=m[1]; o.sku=m[2]; }
+    rest=rest.trim(); o.name=rest;
+    if(/\)$/.test(rest)){
+      var depth=0,i;
+      for(i=rest.length-1;i>=0;i--){ var c=rest.charAt(i); if(c===')') depth++; else if(c==='('){ depth--; if(depth===0) break; } }
+      if(i>0){ o.name=rest.slice(0,i).trim(); o.desc=rest.slice(i+1,-1).trim(); }
+    }
+    return o;
+  }
+
+  function parse(text){
+    var d={items:[],msg:[],seen:false},lines=String(text).replace(/\r/g,'').replace(/ /g,' ').split('\n');
+    var notes=false,lastRaw=null,m;
+    lines.forEach(function(raw){
+      var line=raw.replace(/^[>\s]+/,'').replace(/\s+$/,'');
+      if(notes){ d.msg.push(line); return; }
+      if(!line){ if(d.msg.length) d.msg.push(''); return; }
+      if((m=line.match(/^(sent|date)\s*:\s*(.+)$/i))&&!d.seen){ d.date=d.date||m[2]; return; }
+      if((m=line.match(/^subject\s*:\s*(.+)$/i))){
+        var s=m[1].match(/website enquiry\s*:\s*(.*?)\s*\(([^)]*)\)\s*$/i);
+        if(s){ d.subjTopic=s[1]; d.subjStore=s[2]; }
+        return;
+      }
+      if((m=line.match(/^notes\s*:\s*(.*)$/i))){ notes=true; if(m[1]) d.msg.push(m[1]); return; }
+      if((m=line.match(/^order for collection\s*\(([^)]*)\)/i))){ d.listStore=m[1]; d.seen=true; return; }
+      if((m=line.match(/^(\d{1,4})\s*[x×]\s+(.+)$/i))){
+        var it=parseItem(m[2]); it.qty=m[1]; d.items.push(it); lastRaw=m[2]; d.seen=true; return;
+      }
+      if((m=line.match(FIELD))){
+        var k=m[1].toLowerCase();
+        if(k==='message'){ d.seen=true; if(m[2]) d.msg.push(m[2]); return; }
+        if(d[KEY[k]]===undefined) d[KEY[k]]=m[2];
+        d.seen=true; lastRaw=null; return;
+      }
+      if(!d.seen) return;                       /* greeting or mail headers above the order */
+      if(/^sent from my /i.test(line)) return;
+      /* an email program wrapped a long product line: glue it back on */
+      if(lastRaw!==null&&d.items.length&&!d.items[d.items.length-1].pid&&/\bID\s+\d+\s*$/.test(line)){
+        var prev=d.items[d.items.length-1],joined=parseItem(lastRaw+' '+line); joined.qty=prev.qty;
+        d.items[d.items.length-1]=joined; lastRaw=null; return;
+      }
+      d.msg.push(line);
+    });
+    d.msg=d.msg.filter(function(l){ return !/^(sent from my |get outlook for )/i.test(l); });
+    while(d.msg.length&&!d.msg[d.msg.length-1]) d.msg.pop();
+    while(d.msg.length&&!d.msg[0]) d.msg.shift();
+    d.store=d.store||d.listStore||d.subjStore||'';
+    d.topic=d.topic||d.subjTopic||'';
+    return d;
+  }
+
+  function today(){
+    try{ return new Date().toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'long',year:'numeric'}); }
+    catch(e){ return new Date().toDateString(); }
+  }
+  function el(tag,cls,text){ var n=document.createElement(tag); if(cls) n.className=cls; if(text!==undefined) n.textContent=text; return n; }
+  function set(id,v){ $(id).textContent=v||''; }
+
+  function rowFor(it){
+    var tr=el('tr'),td;
+    td=el('td','c-tick'); td.appendChild(el('span','box')); tr.appendChild(td);
+    td=el('td','c-qty',it.qty); td.contentEditable='true'; tr.appendChild(td);
+    td=el('td','c-img');
+    if(it.pid){ var img=new Image(); img.alt=''; img.onerror=function(){ img.remove(); }; img.src='img/t/'+it.pid+'.webp'; td.appendChild(img); }
+    tr.appendChild(td);
+    td=el('td','c-prod'); var b=el('b','',it.name); b.contentEditable='true'; td.appendChild(b); if(it.desc) td.appendChild(el('small','',it.desc)); tr.appendChild(td);
+    td=el('td','c-sku',it.sku); td.contentEditable='true'; tr.appendChild(td);
+    return tr;
+  }
+  function blankRow(){
+    var tr=el('tr','blank'),td;
+    td=el('td','c-tick'); td.appendChild(el('span','box')); tr.appendChild(td);
+    ['c-qty','c-img','c-prod','c-sku'].forEach(function(c){ tr.appendChild(el('td',c)); });
+    return tr;
+  }
+
+  function draw(){
+    var text=$('src').value,d=parse(text),has=d.seen,rows=$('s-rows'),n=d.items.length;
+    var isOrder=n>0||!has;
+    set('s-kind',isOrder?'Website order':'Website enquiry');
+    var units=d.items.reduce(function(a,it){ return a+(+it.qty||0); },0);
+    var about=d.topic&&!/^click and collect order$/i.test(d.topic)?d.topic:'';
+    set('s-count',n?(n+(n===1?' line, ':' lines, ')+units+(units===1?' item':' items')+(about?'. '+about:'')):(has?about:'Blank form for phone and counter orders'));
+    var st=STORES[String(d.store).toLowerCase()];
+    if(st){ set('s-storename',(isOrder?'Collect from ':'For ')+st.name); set('s-store1',st.addr); set('s-store2',st.phone); }
+    else{ set('s-storename',has?'Store not chosen yet':'Store:'); set('s-store1','Mareeba '+STORES.mareeba.phone); set('s-store2','Atherton '+STORES.atherton.phone); }
+    set('s-name',d.name); set('s-phone',d.phone&&d.phone!=='-'?d.phone:''); set('s-biz',d.biz); set('s-email',d.email);
+    set('s-trade',d.trade?(/^y/i.test(d.trade)?'Yes':'No'):'');
+    set('s-date',has?(d.date||today()):'');
+    rows.textContent='';
+    if(n) d.items.forEach(function(it){ rows.appendChild(rowFor(it)); });
+    else if(!has) for(var i=0;i<10;i++) rows.appendChild(blankRow());
+    $('s-table').hidden=has&&!n;
+    var msg=d.msg.join('\n')+(d.file?(d.msg.length?'\n\n':'')+'Attachment to follow by email: '+d.file:'');
+    set('s-msg',msg); set('s-msgtitle',n||!has?"Customer's notes":'Message');
+    $('s-msgbox').hidden=!has&&!msg;
+    $('status').textContent=!text.trim()?'':(has?(n?'Found '+n+(n===1?' product':' products')+' for '+(d.name||'this customer')+'.':'No product lines found. This looks like a general enquiry.'):'Couldn’t find an order in that text. Copy the whole email and paste again.');
+  }
+
+  var EXAMPLE='Name: Sam Example\nBusiness: Example Cafe\nPhone: 0400 000 000\nEmail: sam@example.com\nStore: Mareeba\nTrade account: yes\nEnquiry: Click and collect order\n\nORDER FOR COLLECTION (Mareeba)\n2 x Avanti apple wedger (Each, red) SKU 12599 ID 129387\n1 x Avanti garlic press rocker (Each) SKU 12594 ID 132539\n6 x Paper towel rolls, any brand\n\nNotes: Collecting Friday morning. Please call if anything is out of stock.';
+
+  $('src').addEventListener('input',draw);
+  $('print').addEventListener('click',function(){ window.print(); });
+  $('example').addEventListener('click',function(){ $('src').value=EXAMPLE; draw(); });
+  $('clear').addEventListener('click',function(){ $('src').value=''; draw(); $('src').focus(); });
+  $('photos').addEventListener('change',function(){ $('sheet').classList.toggle('nophotos',!this.checked); });
+  /* keep pasted formatting out of the editable sheet fields */
+  $('sheet').addEventListener('paste',function(e){
+    if(!e.target.isContentEditable) return;
+    e.preventDefault();
+    var t=(e.clipboardData||window.clipboardData).getData('text');
+    var sel=window.getSelection(); if(!sel.rangeCount) return;
+    sel.deleteFromDocument(); sel.getRangeAt(0).insertNode(document.createTextNode(t)); sel.collapseToEnd();
+  });
+  draw();
+})();
+</script>
+</body>
+</html>
