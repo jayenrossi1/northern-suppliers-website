@@ -2,7 +2,7 @@
 """Build the photos-needed list as one web page (for computers without Excel).
 
 Usage: python3 _tools/listpage.py [out.html]
-Same rows, order and search words as the spreadsheet from batch.xlsx().
+Same rows, order and search words as the spreadsheet from batch.xlsx(), cut into batches of 20.
 """
 import sys, os, json, html, datetime
 from urllib.parse import quote_plus
@@ -11,6 +11,7 @@ import batch
 
 G = 'https://www.google.com/search?tbm=isch&udm=2&q='
 LABEL = {1: 'Easy', 2: 'Medium', 3: 'Hard'}
+BATCH = 20   # most images one chat message takes
 E = html.escape
 
 def build(out):
@@ -33,18 +34,19 @@ def build(out):
                 f'<a class="b1" href="{E(G + quote_plus(q))}" target="_blank" rel="noopener">Search</a>{b}'
                 f'<button type="button" class="b3">Copy words</button></li>')
 
-    groups = []   # (ease, type, [rows])
-    for p in rows:
-        k = (batch.ease(p), p['type'])
-        if not groups or groups[-1][0] != k: groups.append((k, []))
-        groups[-1][1].append(p)
-    sec = []; opts = ['<option value="">All groups</option>']; n = 0
-    for gi, ((e, t), ps) in enumerate(groups):
-        opts.append(f'<option value="g{gi}">{LABEL[e]}: {E(t)} ({len(ps)})</option>')
-        lis = []
+    # batches of BATCH rows, in list order: one batch = one upload (the chat takes 20 images at a time)
+    sec = []; opts = ['<option value="">All batches</option>']
+    for bi in range(0, len(rows), BATCH):
+        ps = rows[bi:bi + BATCH]; gi = bi // BATCH + 1; lo, hi = bi + 1, bi + len(ps)
+        types = []
         for p in ps:
-            n += 1; lis.append(row(n, p))
-        sec.append(f'<section id="g{gi}" class="grp"><h2><span class="pill e{e}">{LABEL[e]}</span>{E(t)}<em>{len(ps)}</em></h2><ul>{"".join(lis)}</ul></section>')
+            if p['type'] not in types: types.append(p['type'])
+        what = ', '.join(types[:3]) + (' and more' if len(types) > 3 else '')
+        eases = sorted({batch.ease(p) for p in ps})
+        pills = ''.join(f'<span class="pill e{e}">{LABEL[e]}</span>' for e in eases)
+        opts.append(f'<option value="g{gi}">Batch {gi}: {lo} to {hi} ({E(what)})</option>')
+        lis = [row(bi + k, p) for k, p in enumerate(ps, 1)]
+        sec.append(f'<section id="g{gi}" class="grp"><h2>Batch {gi}{pills}<em>{lo} to {hi} · {E(what)}</em></h2><ul>{"".join(lis)}</ul></section>')
     if later:
         opts.append(f'<option value="later">Come back later ({len(later)})</option>')
         lis = [row(k, p) for k, p in enumerate(later, 1)]
@@ -64,7 +66,7 @@ TEMPLATE = r'''<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Northern Suppliers photos needed</title>
-<meta name="claude:search" content="A working list of products on the Northern Suppliers website that still need a photo. Each row has the product name, pack details, ready-made Google Images search words, a Search link, a Barcode link and a Copy button, with a tick box to mark the ones already found. Rows are grouped from easiest to hardest and can be filtered by group or by typing. A browser version of the photos-needed spreadsheet.">
+<meta name="claude:search" content="A working list of products on the Northern Suppliers website that still need a photo. Each row has the product name, pack details, ready-made Google Images search words, a Search link, a Barcode link and a Copy button, with a tick box to mark the ones already found. Rows run from easiest to hardest in batches of 20 and can be filtered by batch or by typing. A browser version of the photos-needed spreadsheet.">
 <style>
 /* layout: one scanning column, sticky filter bar, rows as a 6-part grid that stacks on phones */
 :root{--bg:#f4f6fa;--card:#fff;--ink:#14213a;--mute:#5a6680;--line:#d9dfea;--brand:#0b2a5c;--on-brand:#fff;--soft:#e8eef9;
@@ -90,7 +92,7 @@ header p{margin:0;color:var(--mute);max-width:65ch}
 </style>
 <header>
 <h1>Photos needed</h1>
-<p>Products on the Northern Suppliers site that still need a photo, easiest first. Press Search on a row to open Google Images with the right words filled in. Try Barcode if the first search misses.</p>
+<p>Products on the Northern Suppliers site that still need a photo, easiest first, split into batches of 20 because that is the most photos one message takes. Press Search on a row to open Google Images with the right words filled in. Try Barcode if the first search misses.</p>
 <div class="sum">
 <div><b>%NEED%</b><span>on the main list</span></div>
 <div><b>%LATER%</b><span>set aside for later</span></div>
@@ -109,7 +111,7 @@ header p{margin:0;color:var(--mute);max-width:65ch}
 </style>
 <div class="bar"><div>
 <input type="search" id="q" placeholder="Filter by name, brand or SKU" aria-label="Filter the list">
-<select id="grp" aria-label="Show one group">%OPTS%</select>
+<select id="grp" aria-label="Show one batch">%OPTS%</select>
 <label for="hide"><input type="checkbox" id="hide"> Hide ticked</label>
 </div></div>
 <p id="none" hidden>Nothing matches that filter.</p>

@@ -1,1 +1,5 @@
-{"slug":"c466e75d-a199-40bd-864f-4dfd0fad5663","url":"https://claude.ai/artifact/RFeaz55rmZBUxePK5iPHcv","note":"Web page version of the photos-needed list. Rebuild with _tools/listpage.py and republish to this artifact after each photo batch."}
+{
+ "slug": "c466e75d-a199-40bd-864f-4dfd0fad5663",
+ "url": "https://claude.ai/artifact/RFeaz55rmZBUxePK5iPHcv",
+ "note": "Rebuild with _tools/listpage.py and republish after each batch. Rows are cut into batches of 20 (one chat upload)."
+}
