@@ -31,15 +31,12 @@
 <link rel="preload" as="image" type="image/webp" href="banner-logo.webp" fetchpriority="high">
 <link rel="preload" as="image" type="image/webp" href="water-hero-1920.webp" imagesrcset="water-hero-1920.webp 1x, water-hero-3840.webp 2x" media="(min-width:701px)">
 <link rel="preload" as="image" type="image/webp" href="water-hero-m.webp" media="(max-width:700px)">
-<link rel="preload" as="font" type="font/woff2" href="fonts/poppins-400.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="fonts/poppins-600.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/archivo-var.woff2" crossorigin>
 <style>
 /* Northern Suppliers. Concept: clear water. Deep royal-blue water carries the search; everything below is glossy
    white tile on a pale ground. Gold is sunlight and is only ever the thing to press. */
-@font-face{font-family:"Poppins";src:url(fonts/poppins-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Poppins";src:url(fonts/poppins-500.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
-@font-face{font-family:"Poppins";src:url(fonts/poppins-600.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
-@font-face{font-family:"Poppins";src:url(fonts/poppins-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"NSAmp";src:local("Arial"),local("Helvetica Neue"),local("Helvetica"),local("Roboto"),local("Liberation Sans");unicode-range:U+26}
+@font-face{font-family:"Archivo";src:url(fonts/archivo-var.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 
 :root{
   color-scheme:dark;
@@ -53,8 +50,8 @@
   --sh-2:0 2px 6px rgba(2,8,24,.3),0 30px 60px -16px rgba(2,8,24,.7);
   --sh-3:0 40px 100px -24px rgba(1,6,20,.75);
   --gloss:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(141,180,240,.16);
-  --display:"Poppins","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;
-  --body:"Poppins","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;
+  --display:"NSAmp","Archivo","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;
+  --body:"NSAmp","Archivo","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;
   --max:1240px; --gut:clamp(18px,4vw,44px); --hh:76px;
   --gl:max(var(--gut),env(safe-area-inset-left,0px)); --gr:max(var(--gut),env(safe-area-inset-right,0px));
   --ease:cubic-bezier(.2,.7,.2,1);
@@ -650,6 +647,156 @@ dialog::backdrop{background:rgba(5,14,34,.74);}
   .hstores,.store,.review,.cat,.results,.steps,.perks{box-shadow:none!important;border:1px solid #999!important;background:#fff!important}
   .ftr::after{content:"Northern Suppliers Pty Ltd. Mareeba (07) 4092 2392, 80-88 Byrnes Street. Atherton (07) 4091 7900, 33 Mabel Street. admin@northernsuppliers.net.au";display:block;margin-top:.5rem;font-size:11pt}
 }
+
+/* ===== Restyle, Dec 2026: flat trade-counter look. Navy ground, white product tiles, squarer corners, no gloss or glows.
+   Gold stays the one colour for things you press. Rules here override the older ones above. ===== */
+:root{--r-xl:16px;--r-l:12px;--r-m:10px;--r-s:8px;--surface:#102c63;--surface-2:#102c63;--bg:#081b42;
+  --sh-1:0 1px 2px rgba(2,8,24,.3),0 10px 24px -14px rgba(2,8,24,.6);--sh-2:0 2px 4px rgba(2,8,24,.3),0 18px 34px -16px rgba(2,8,24,.7);
+  --gloss:inset 0 0 0 1px rgba(141,180,240,.2)}
+body{background:var(--bg)}
+h1,h2,h3{font-weight:700;letter-spacing:-.022em}
+.btn{border-radius:10px}
+.btn-gold,.chip.on,.ltabs .chip.on,.step,.order-btn.has,.seg button[aria-pressed="true"],.tjump button[aria-pressed=true],.steps li::before,.notice,.toast button{background:var(--gold);box-shadow:none}
+.btn-gold:hover{background:var(--gold-hi);box-shadow:none;transform:none}
+.btn-blue{background:var(--blue);box-shadow:none}
+.btn-blue:hover{background:var(--azure);box-shadow:none;transform:none}
+.btn-quiet:hover,.btn-glass:hover,.add:hover,.order-btn:hover,.quick a:hover{transform:none}
+.add,.step,.chip,.tjump button,.order-btn,.hsbtn,.menu-btn,.quick a,.nav-links a,.seg,.seg button,.qty,.qty button,.step button,.order-btn .n,.hol li,.toast,.toast button{border-radius:10px}
+.hsbtn{box-shadow:none}
+.hsearch-field{border-radius:14px}
+.hsearch .btn{border-radius:10px}
+.steps{background:#17479a;box-shadow:none}
+.lineup{background:#0b2a66;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.hstores{background:rgba(10,40,104,.95);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),var(--sh-2)}
+.drawer{background:#0d2757}
+.perk .ic{background:var(--blue);box-shadow:none;border-radius:10px}
+.svc-sec::before,.floaty,.about::before,.contact::before,.contact::after{display:none}
+.hstore-links a{border-radius:10px}
+.callbar .cb{background:var(--gold);box-shadow:none;border-radius:10px}
+.callbar .cb.alt{background:rgba(147,192,255,.12)}
+
+/* Category tiles: white, with the real products on them */
+.cats{gap:.9rem}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;position:relative;overflow:hidden;display:grid;background:var(--tile);color:var(--tile-ink);border-radius:var(--r-l);box-shadow:var(--sh-1);transition:box-shadow .12s}
+.tile:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tile::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--gold);transform:scaleY(0);transform-origin:bottom;transition:transform .12s var(--ease)}
+.tile:hover{box-shadow:var(--sh-2)}
+.tile:hover::after{transform:none}
+.tile.big{grid-column:span 6;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);height:236px}
+.tile.sm{grid-column:span 4;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:156px}
+.tile-txt{display:grid;align-content:space-between;gap:1rem;padding:1.5rem 0 1.35rem 1.6rem;min-width:0}
+.tile.sm .tile-txt{padding:1.15rem 0 1.05rem 1.25rem}
+.tile-txt b{font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,2.3vw,1.95rem);letter-spacing:-.022em;line-height:1.05;display:block}
+.tile.sm .tile-txt b{font-size:clamp(1.12rem,1.55vw,1.3rem);line-height:1.12}
+.tile-txt em{font-style:normal;display:block;margin-top:.5rem;font-size:1rem;line-height:1.4;color:var(--tile-muted)}
+.tile-n{display:inline-flex;align-items:center;gap:.45rem;font-weight:600;font-size:.95rem;color:#1d57b0;white-space:nowrap}
+.tile-n svg{width:17px;height:17px;flex:none;transition:transform .12s var(--ease)}
+.tile:hover .tile-n svg{transform:translateX(4px)}
+.tile-pix{display:flex;align-items:flex-end;justify-content:flex-end;gap:3%;padding:1.1rem 1.2rem 1.1rem .5rem;min-width:0}
+.tile-pix img{flex:1 1 0;width:0;min-width:0;height:auto;aspect-ratio:1;object-fit:contain;object-position:50% 100%}
+.tile.big .tile-pix{overflow:hidden;min-height:0;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:.4rem .6rem;padding:1rem 1.2rem 1rem .5rem;align-items:stretch}
+.tile.big .tile-pix img{width:100%;height:100%;aspect-ratio:auto;object-position:50% 50%;min-height:0}
+.tile.big .tile-pix img:first-child{grid-row:1/3}
+.tile.sm .tile-pix{padding:.9rem 1rem .9rem .3rem}
+@media (max-width:1060px){ .tile.sm{grid-column:span 6} }
+@media (max-width:860px){ .tile.big{grid-column:span 12;height:210px} }
+@media (max-width:560px){
+  .tile.big{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);height:196px}
+  .tile.big .tile-txt{padding:1.15rem 0 1.05rem 1.1rem}
+  .tile.big .tile-pix{padding:.8rem .8rem .8rem .2rem;gap:.3rem .4rem}
+  .tile.sm{grid-template-columns:minmax(0,1fr);min-height:0}
+  .tile.sm .tile-pix{order:-1;justify-content:center;padding:.8rem .9rem 0;gap:6%}
+  .tile.sm .tile-pix img{flex:0 1 42%;width:42%}
+  .tile.sm .tile-txt{padding:.7rem .9rem .95rem;gap:.35rem}
+}
+
+/* This month */
+.season-sec{padding-block:clamp(1.75rem,4vw,3rem) 0}
+.season{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(1.25rem,3vw,2.5rem);align-items:center;border-radius:var(--r-xl);padding:clamp(1.3rem,3vw,2.4rem);background:#12408f;color:#fff;box-shadow:var(--sh-1),inset 0 0 0 1px rgba(255,255,255,.14)}
+.season .by{font-size:1rem;font-weight:600;color:var(--gold-on-blue)}
+.season h2{font-size:clamp(1.7rem,3.1vw,2.5rem);margin:.3rem 0 .55rem}
+.season .say{font-size:1.1rem;color:rgba(255,255,255,.9);max-width:46ch;text-wrap:pretty}
+.season-links{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem}
+.season-pix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;width:100%;max-width:330px;justify-self:end}
+.season-pix button{all:unset;box-sizing:border-box;cursor:pointer;aspect-ratio:1;border-radius:var(--r-l);background:#fff;overflow:hidden;display:grid;place-items:center}
+.season-pix button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.season-pix img{width:100%;height:100%;object-fit:contain;transition:transform .12s var(--ease)}
+.season-pix button:hover img{transform:scale(1.06)}
+@media (max-width:760px){ .season{grid-template-columns:minmax(0,1fr)} .season-pix{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none;justify-self:stretch;order:-1;gap:.45rem} .season-pix button{border-radius:var(--r-m)} }
+
+/* Kits */
+.kits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}
+.kit{display:grid;grid-template-rows:auto 1fr auto;border-radius:var(--r-l);overflow:hidden;background:var(--surface);box-shadow:var(--sh-1),var(--gloss)}
+.kit-pix{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff}
+.kit-pix button{all:unset;box-sizing:border-box;cursor:pointer;aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
+.kit-pix button + button{border-left:1px solid #e3e9f5}
+.kit-pix img{width:100%;height:100%;object-fit:contain;transition:transform .12s var(--ease)}
+.kit-pix button:hover img{transform:scale(1.06)}
+.kit-pix button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.kit-body{display:grid;gap:.5rem;align-content:start;padding:1.2rem 1.3rem .3rem}
+.kit h3{font-size:1.3rem}
+.kit-body p{color:var(--muted);font-size:1rem;line-height:1.45}
+.kit details{margin-top:.4rem;border-top:1px solid var(--line)}
+.kit summary{cursor:pointer;list-style:none;min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-weight:600;color:var(--link)}
+.kit summary::-webkit-details-marker{display:none}
+.kit summary::after{content:"+";font-size:1.35rem;line-height:1;font-weight:500}
+.kit details[open] summary::after{content:"\2212"}
+.kit ul{list-style:none;margin:0;padding:0 0 .5rem}
+.kit li{padding:.5rem 0;border-top:1px solid var(--line);display:grid}
+.kit li button{all:unset;cursor:pointer;font-weight:600;font-size:.98rem;line-height:1.3}
+.kit li button:hover{color:var(--link);text-decoration:underline}
+.kit li button:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+.kit li span{font-size:.9rem;color:var(--muted)}
+.kit-act{padding:.8rem 1.3rem 1.3rem}
+.kit-act .add{width:100%;min-height:50px}
+.kit-act .add.in{background:rgba(240,168,26,.14);box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--gold-ink)}
+.kit-act .add.in:hover{background:var(--gold);color:#1b1300}
+@media (max-width:1000px){ .kits{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:620px){ .kits{grid-template-columns:minmax(0,1fr)} }
+
+/* Dolphin parts finder */
+.parts .parts-say{color:var(--on-blue-muted);margin:-.4rem 0 1.1rem;font-size:1.05rem}
+.fams{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
+.fam{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:56px minmax(0,1fr);gap:.8rem;align-items:center;padding:.55rem .8rem .55rem .55rem;border-radius:var(--r-l);background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.24);color:#fff;transition:background .12s,box-shadow .12s}
+.fam:hover{box-shadow:inset 0 0 0 1.5px #fff}
+.fam:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.fam[aria-pressed=true]{background:var(--gold);color:#1b1300;box-shadow:none}
+.fam .ph{width:56px;height:56px;border-radius:8px;background:#fff;overflow:hidden;display:grid;place-items:center;color:#51607f}
+.fam .ph img{width:100%;height:100%;object-fit:contain}
+.fam .ph svg{width:26px;height:26px}
+.fam b{font-family:var(--display);font-weight:700;font-size:1.02rem;line-height:1.2;display:block}
+.fam i{font-style:normal;font-size:.88rem;opacity:.85}
+.partlist{margin-top:.6rem}
+.parts .prow{grid-template-columns:68px minmax(0,1fr) auto 124px;border-bottom-color:rgba(255,255,255,.14)}
+.parts .grp{margin-top:1.5rem}
+.parts-fine{margin-top:1.2rem;display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem;color:var(--on-blue-muted);font-size:1rem}
+.parts-fine p{flex:1 1 20rem}
+@media (max-width:1000px){ .fams{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:900px){ .parts .prow{grid-template-columns:68px minmax(0,1fr) auto} }
+@media (max-width:420px){ .parts .prow{grid-template-columns:56px minmax(0,1fr)} .fam{grid-template-columns:44px minmax(0,1fr);gap:.6rem;padding:.45rem .6rem .45rem .45rem} .fam .ph{width:44px;height:44px} .fam b{font-size:.95rem} }
+
+/* Saved orders */
+.reorder{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:center}
+.reorder span{font-weight:600;font-size:.98rem;text-shadow:0 1px 3px rgba(4,30,84,.45)}
+.reorder button{border:0;cursor:pointer;min-height:44px;padding:.5rem 1.05rem;border-radius:10px;font-weight:600;font-size:.98rem;color:#1b1300;background:var(--gold);max-width:16rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reorder button:hover{background:var(--gold-hi)}
+.usuals{margin-top:1.4rem;border-top:1px solid var(--line);display:grid;gap:.7rem}
+.usuals .custom{padding-top:1.2rem}
+.usual-msg{color:var(--gold-ink);font-size:.95rem;min-height:1.2em}
+.usual-msg:empty{display:none}
+.usuals-h{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-top:.4rem}
+.usuals-h b{font-weight:600;font-size:.98rem}
+.usuals-h span{font-size:.88rem;color:var(--muted)}
+#usual-list{display:grid;gap:.5rem}
+.usual{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem .8rem;align-items:center;padding:.7rem .9rem;border-radius:var(--r-m);background:rgba(6,21,52,.45);box-shadow:inset 0 0 0 1px var(--line)}
+.usual b{font-weight:600;line-height:1.25;overflow-wrap:anywhere;display:block}
+.usual small{color:var(--muted);font-size:.88rem;display:block}
+.usual-act{display:flex;gap:.3rem;align-items:center}
+.usual .add{min-width:0;min-height:44px;padding:0 1rem}
+.usual .txt{background:none;border:0;color:var(--muted);text-decoration:underline;min-height:44px;padding:0 .5rem;font-size:.92rem;cursor:pointer}
+.usual .txt:hover{color:var(--ink)}
+.usual .ask{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font-size:.95rem}
+.usual .ask span{flex:1 1 100%;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -703,6 +850,7 @@ dialog::backdrop{background:rgba(5,14,34,.74);}
           <a href="#top-sellers" data-q="chlorine">Chlorine</a>
           <a href="#top-sellers" data-q="dolphin">Dolphin</a>
         </div>
+        <div class="reorder" id="reorder" hidden></div>
       </div>
       <aside class="hstores" aria-label="Our stores">
         <div class="hstore">
@@ -724,6 +872,10 @@ dialog::backdrop{background:rgba(5,14,34,.74);}
         <p class="notice" id="notice" hidden></p>
       </aside>
     </div>
+  </section>
+
+  <section class="season-sec" id="season" aria-label="This month" hidden>
+    <div class="wrap"><div class="season" id="season-card"></div></div>
   </section>
 
   <section id="top-sellers" class="sec cat-sec">
@@ -748,6 +900,16 @@ dialog::backdrop{background:rgba(5,14,34,.74);}
         <div class="plist" id="plist"></div>
       </div>
       <p class="more">Over 6,000 lines in store. Can't see it? <a href="#contact">Ask us</a>.</p>
+    </div>
+  </section>
+
+  <section id="kits" class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Start with a kit.</h2>
+        <p class="lede">The usual gear for the job, in one tap. Change anything in your order list.</p>
+      </div>
+      <div class="kits" id="kitgrid"></div>
     </div>
   </section>
 
@@ -777,6 +939,12 @@ dialog::backdrop{background:rgba(5,14,34,.74);}
         <div class="lrows" id="lrows"></div>
         <p class="fine">Specs from Maytronics Australia. Confirm with us before you buy.</p>
       </div>
+      <div class="lineup parts" id="parts">
+        <h3>Parts for your Dolphin</h3>
+        <p class="parts-say">Pick your robot to see its filters, brushes, tracks and motors.</p>
+        <div class="fams" id="fams" role="group" aria-label="Your Dolphin robot"></div>
+        <div class="partlist" id="partlist"></div>
+      </div>
     </div>
   </section>
 
@@ -795,6 +963,7 @@ dialog::backdrop{background:rgba(5,14,34,.74);}
       <div class="row mid">
         <a class="btn btn-gold" href="#contact" data-topic="Pool servicing, clean or repair">Book a service or repair</a>
         <a class="btn btn-quiet" href="#top-sellers" data-open-cat="Pool">All pool products</a>
+        <a class="btn btn-quiet" href="#parts">Dolphin parts finder</a>
       </div>
     </div>
   </section>
@@ -811,6 +980,7 @@ dialog::backdrop{background:rgba(5,14,34,.74);}
             <div class="perk"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><div><h3>Trade prices</h3><p>On the full range.</p></div></div>
             <div class="perk"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></span><div><h3>One monthly invoice</h3><p>Buy at either store.</p></div></div>
             <div class="perk"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span><div><h3>Free Friday delivery</h3><p>Mareeba and Atherton. Order by Thursday.</p></div></div>
+            <div class="perk"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5"/><path d="M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5"/><path d="M4 20v-4.5h4.5"/></svg></span><div><h3>Reorder in one tap</h3><p>Save your regular order in the order list and load it next time.</p></div></div>
           </div>
           <div class="steps">
             <h3>Open one in three steps</h3>
@@ -919,6 +1089,7 @@ dialog::backdrop{background:rgba(5,14,34,.74);}
       <div class="faq-list">
         <details><summary>Do you test pool water?</summary><div class="ans"><p>Yes, at both stores. $9, or free with any pool product. Bring a bottle of pool water.</p></div></details>
         <details><summary>Can I order online?</summary><div class="ans"><p>Add items to your order list and send it. We confirm price and stock, then you collect and pay in store.</p></div></details>
+        <details><summary>Can I save my regular order?</summary><div class="ans"><p>Yes. Build your order list, name it and tap Save. Next time, load it in one tap. It is kept on the phone or computer you saved it on.</p></div></details>
         <details><summary>Do you deliver?</summary><div class="ans"><p>Yes, free on Fridays for trade accounts around Mareeba and Atherton. Order by Thursday.</p></div></details>
         <details><summary>How do I open a trade account?</summary><div class="ans"><p>Pick up a form at either store, fill it in and hand it back.</p></div></details>
         <details><summary>Do you sell to the public?</summary><div class="ans"><p>Yes. Everyone is welcome.</p></div></details>
@@ -1011,6 +1182,16 @@ dialog::backdrop{background:rgba(5,14,34,.74);}
       <input id="custom-item" type="text" placeholder="e.g. Oates mop heads x 6">
       <button type="button" class="add" id="custom-add">Add</button>
     </div>
+    <div class="usuals" id="usuals" hidden>
+      <form class="custom" id="usual-save" hidden>
+        <label for="usual-name">Order this again? Save it.</label>
+        <input id="usual-name" type="text" maxlength="40" placeholder="e.g. Weekly cafe order" autocomplete="off">
+        <button type="submit" class="add">Save</button>
+      </form>
+      <small class="usual-msg" id="usual-msg" role="status"></small>
+      <div class="usuals-h" id="usuals-h" hidden><b>Saved orders</b><span>Kept on this device</span></div>
+      <div id="usual-list"></div>
+    </div>
   </div>
   <div class="drawer-foot">
     <div class="pick"><span id="pick-l">Collect from</span>
@@ -1052,6 +1233,8 @@ dialog::backdrop{background:rgba(5,14,34,.74);}
         <ul>
           <li><a href="#top-sellers">Products</a></li>
           <li><a href="#pool">Dolphin pool cleaners</a></li>
+          <li><a href="#parts">Dolphin parts finder</a></li>
+          <li><a href="#kits">Ready-made kits</a></li>
           <li><a href="#pool-service">Pool shop and servicing</a></li>
           <li><a href="#trade">Trade accounts</a></li>
           <li><a href="#stores">Stores and hours</a></li>
@@ -1061,18 +1244,18 @@ dialog::backdrop{background:rgba(5,14,34,.74);}
     </div>
     <p class="wordmark" aria-hidden="true">Northern Suppliers</p>
     <div class="ftr-base">
-      <p>&copy; <span id="year">2026</span> Northern Suppliers Pty Ltd. Mareeba and Atherton, Queensland. <span class="stamp">Site updated 16 Dec 2026, 8:59 am</span></p>
+      <p>&copy; <span id="year">2026</span> Northern Suppliers Pty Ltd. Mareeba and Atherton, Queensland. <span class="stamp">Site updated 16 Dec 2026, 9:07 am</span></p>
       <details class="privacy" id="privacy">
         <summary>Privacy</summary>
         <p>When you send an enquiry, we get what you typed (name, phone, email, message, any attachment) and use it only to reply. We keep it with our normal business records. We never sell or share it, and we don't add you to a mailing list.</p>
-        <p>Your order list stays in your own browser until you send it. No advertising cookies.</p>
+        <p>Your order list and any saved orders stay in your own browser until you send them. No advertising cookies.</p>
         <p>Questions: admin@northernsuppliers.net.au or (07) 4092 2392.</p>
       </details>
     </div>
   </div>
 </footer>
 
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do you test pool water?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, at both stores. $9, or free with any pool product. Bring a bottle of pool water."}}, {"@type": "Question", "name": "Can I order online?", "acceptedAnswer": {"@type": "Answer", "text": "Add items to your order list and send it. We confirm price and stock, then you collect and pay in store."}}, {"@type": "Question", "name": "Do you deliver?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, free on Fridays for trade accounts around Mareeba and Atherton. Order by Thursday."}}, {"@type": "Question", "name": "How do I open a trade account?", "acceptedAnswer": {"@type": "Answer", "text": "Pick up a form at either store, fill it in and hand it back."}}, {"@type": "Question", "name": "Do you sell to the public?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Everyone is welcome."}}, {"@type": "Question", "name": "Can you fix my pool pump or chlorinator?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We repair, replace and install pumps, chlorinators, filters and heaters across the Tablelands."}}, {"@type": "Question", "name": "Which Dolphin pool cleaner should I buy?", "acceptedAnswer": {"@type": "Answer", "text": "Tell us your pool size and surface and we'll match one."}}, {"@type": "Question", "name": "I can't find a product on the website.", "acceptedAnswer": {"@type": "Answer", "text": "We stock over 6,000 products. Add it as a custom line in your order list, or ring us."}}, {"@type": "Question", "name": "When are you open?", "acceptedAnswer": {"@type": "Answer", "text": "Mareeba: weekdays 8:30 am to 5 pm. Atherton: weekdays 8 am to 5 pm. Both: Saturday 9 am to 12 noon. Closed Sundays and public holidays."}}, {"@type": "Question", "name": "Do you service pools?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, across the Atherton Tablelands, from $66. Regular visits, one-off cleans and green-pool recoveries."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do you test pool water?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, at both stores. $9, or free with any pool product. Bring a bottle of pool water."}}, {"@type": "Question", "name": "Can I order online?", "acceptedAnswer": {"@type": "Answer", "text": "Add items to your order list and send it. We confirm price and stock, then you collect and pay in store."}}, {"@type": "Question", "name": "Do you deliver?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, free on Fridays for trade accounts around Mareeba and Atherton. Order by Thursday."}}, {"@type": "Question", "name": "How do I open a trade account?", "acceptedAnswer": {"@type": "Answer", "text": "Pick up a form at either store, fill it in and hand it back."}}, {"@type": "Question", "name": "Do you sell to the public?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Everyone is welcome."}}, {"@type": "Question", "name": "Can you fix my pool pump or chlorinator?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We repair, replace and install pumps, chlorinators, filters and heaters across the Tablelands."}}, {"@type": "Question", "name": "Which Dolphin pool cleaner should I buy?", "acceptedAnswer": {"@type": "Answer", "text": "Tell us your pool size and surface and we'll match one."}}, {"@type": "Question", "name": "I can't find a product on the website.", "acceptedAnswer": {"@type": "Answer", "text": "We stock over 6,000 products. Add it as a custom line in your order list, or ring us."}}, {"@type": "Question", "name": "When are you open?", "acceptedAnswer": {"@type": "Answer", "text": "Mareeba: weekdays 8:30 am to 5 pm. Atherton: weekdays 8 am to 5 pm. Both: Saturday 9 am to 12 noon. Closed Sundays and public holidays."}}, {"@type": "Question", "name": "Do you service pools?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, across the Atherton Tablelands, from $66. Regular visits, one-off cleans and green-pool recoveries."}}, {"@type": "Question", "name": "Can I save my regular order?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Build your order list, name it and tap Save. Next time, load it in one tap. It is kept on the phone or computer you saved it on."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Northern Suppliers Pty Ltd","url":"https://northernsuppliers.net.au","logo":"https://northernsuppliers.net.au/logo.png","email":"admin@northernsuppliers.net.au","sameAs":["https://www.facebook.com/northernsuppliersmareeba/","https://www.facebook.com/northernsuppliersatherton/"],"department":[
  {"@type":"HardwareStore","name":"Northern Suppliers Mareeba","image":"https://northernsuppliers.net.au/logo.png","sameAs":["https://www.facebook.com/northernsuppliersmareeba/","https://www.google.com/maps/place/?q=place_id:ChIJNaHg-F5_gmkRquXg2YeYKk0"],"geo":{"@type":"GeoCoordinates","latitude":-16.9915738,"longitude":145.4218401},"hasMap":"https://www.google.com/maps/place/?q=place_id:ChIJNaHg-F5_gmkRquXg2YeYKk0","telephone":"+61740922392","email":"admin@northernsuppliers.net.au","address":{"@type":"PostalAddress","streetAddress":"80-88 Byrnes Street","addressLocality":"Mareeba","addressRegion":"QLD","postalCode":"4880","addressCountry":"AU"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:30","closes":"17:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"12:00"}],"specialOpeningHoursSpecification":[{"@type":"OpeningHoursSpecification","validFrom":"2026-12-25","validThrough":"2026-12-25"},{"@type":"OpeningHoursSpecification","validFrom":"2026-12-26","validThrough":"2026-12-26"},{"@type":"OpeningHoursSpecification","validFrom":"2026-12-28","validThrough":"2026-12-28"},{"@type":"OpeningHoursSpecification","validFrom":"2027-01-01","validThrough":"2027-01-01"},{"@type":"OpeningHoursSpecification","validFrom":"2027-01-26","validThrough":"2027-01-26"},{"@type":"OpeningHoursSpecification","validFrom":"2027-03-26","validThrough":"2027-03-26"},{"@type":"OpeningHoursSpecification","validFrom":"2027-03-27","validThrough":"2027-03-27"},{"@type":"OpeningHoursSpecification","validFrom":"2027-03-28","validThrough":"2027-03-28"},{"@type":"OpeningHoursSpecification","validFrom":"2027-03-29","validThrough":"2027-03-29"},{"@type":"OpeningHoursSpecification","validFrom":"2027-04-25","validThrough":"2027-04-25"},{"@type":"OpeningHoursSpecification","validFrom":"2027-05-03","validThrough":"2027-05-03"},{"@type":"OpeningHoursSpecification","validFrom":"2027-10-04","validThrough":"2027-10-04"},{"@type":"OpeningHoursSpecification","validFrom":"2027-12-25","validThrough":"2027-12-25"},{"@type":"OpeningHoursSpecification","validFrom":"2027-12-26","validThrough":"2027-12-26"},{"@type":"OpeningHoursSpecification","validFrom":"2027-12-27","validThrough":"2027-12-27"},{"@type":"OpeningHoursSpecification","validFrom":"2027-12-28","validThrough":"2027-12-28"}]},
  {"@type":"HardwareStore","name":"Northern Suppliers Atherton","image":"https://northernsuppliers.net.au/logo.png","sameAs":["https://www.facebook.com/northernsuppliersatherton/","https://www.google.com/maps/place/?q=place_id:ChIJTQKYiJt1gmkRJ6OHhtJYgGA"],"geo":{"@type":"GeoCoordinates","latitude":-17.2657994,"longitude":145.4771267},"hasMap":"https://www.google.com/maps/place/?q=place_id:ChIJTQKYiJt1gmkRJ6OHhtJYgGA","telephone":"+61740917900","faxNumber":"+61740917966","email":"admin@northernsuppliers.net.au","address":{"@type":"PostalAddress","streetAddress":"33 Mabel Street","addressLocality":"Atherton","addressRegion":"QLD","postalCode":"4883","addressCountry":"AU"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"17:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"12:00"}],"specialOpeningHoursSpecification":[{"@type":"OpeningHoursSpecification","validFrom":"2026-12-25","validThrough":"2026-12-25"},{"@type":"OpeningHoursSpecification","validFrom":"2026-12-26","validThrough":"2026-12-26"},{"@type":"OpeningHoursSpecification","validFrom":"2026-12-28","validThrough":"2026-12-28"},{"@type":"OpeningHoursSpecification","validFrom":"2027-01-01","validThrough":"2027-01-01"},{"@type":"OpeningHoursSpecification","validFrom":"2027-01-26","validThrough":"2027-01-26"},{"@type":"OpeningHoursSpecification","validFrom":"2027-03-26","validThrough":"2027-03-26"},{"@type":"OpeningHoursSpecification","validFrom":"2027-03-27","validThrough":"2027-03-27"},{"@type":"OpeningHoursSpecification","validFrom":"2027-03-28","validThrough":"2027-03-28"},{"@type":"OpeningHoursSpecification","validFrom":"2027-03-29","validThrough":"2027-03-29"},{"@type":"OpeningHoursSpecification","validFrom":"2027-04-25","validThrough":"2027-04-25"},{"@type":"OpeningHoursSpecification","validFrom":"2027-05-03","validThrough":"2027-05-03"},{"@type":"OpeningHoursSpecification","validFrom":"2027-10-04","validThrough":"2027-10-04"},{"@type":"OpeningHoursSpecification","validFrom":"2027-12-25","validThrough":"2027-12-25"},{"@type":"OpeningHoursSpecification","validFrom":"2027-12-26","validThrough":"2027-12-26"},{"@type":"OpeningHoursSpecification","validFrom":"2027-12-27","validThrough":"2027-12-27"},{"@type":"OpeningHoursSpecification","validFrom":"2027-12-28","validThrough":"2027-12-28"}]}
@@ -1350,6 +1533,7 @@ dialog::backdrop{background:rgba(5,14,34,.74);}
     if(wrap&&document.body.contains(wrap)&&!wrap.contains(document.activeElement)){ var t=wrap.querySelector(prefer==='dec'?'[data-dec]':'[data-inc]')||wrap.querySelector('button'); if(t) t.focus(); }
   }
   function thumb(p,cls){ return '<span class="'+cls+'">'+(p&&p.img?'<img src="'+esc(p.img)+'" alt="" loading="lazy" decoding="async" width="56" height="56">':icon(p?p.cat:''))+'</span>'; }
+  var hooks=[];
   function render(prefer,only){
     var n=total(); $('ordercount').textContent=n; orderBtn.classList.toggle('has',n>0);
     orderBtn.setAttribute('aria-label','Order list, '+n+(n===1?' item':' items'));
@@ -1357,6 +1541,7 @@ dialog::backdrop{background:rgba(5,14,34,.74);}
     refreshCtls(prefer,only);
     if(qv.open&&qvIdx>-1) paintQvBuy();
     save();
+    hooks.forEach(function(f){ f(); });
   }
   function paintLines(){
     empty.hidden=cart.length>0;
@@ -1398,7 +1583,7 @@ dialog::backdrop{background:rgba(5,14,34,.74);}
   qv.addEventListener('close',function(){ qvIdx=-1; });
 
   /* Drawer */
-  function openDrawer(){ if(qv.open){ dlgSwap=true; qv.close(); dlgSwap=false; } toastEl.hidden=true; if(!drawer.open){ root.classList.add('lock'); drawer.showModal(); dlgOpened(); } paintLines(); }
+  function openDrawer(){ if(qv.open){ dlgSwap=true; qv.close(); dlgSwap=false; } toastEl.hidden=true; if(!drawer.open){ root.classList.add('lock'); drawer.showModal(); dlgOpened(); } paintLines(); hooks.forEach(function(f){ f(); }); }
   orderBtn.addEventListener('click',openDrawer);
   $('toast-view').addEventListener('click',openDrawer);
   $('drawerclose').addEventListener('click',function(){ drawer.close(); });
@@ -1441,13 +1626,11 @@ dialog::backdrop{background:rgba(5,14,34,.74);}
   function openCat(cat,scroll){ activeCat=cat; setChip(cat); renderList(); if(scroll) toResults(); }
   function renderCats(){
     catsEl.innerHTML=CATS.map(function(c){
-      var n=PRODUCTS.filter(function(p){ return p.cat===c; }).length;
-      var fan=(FAN[c]||[]).map(function(pid){ var i=BYPID[pid]; return i!==undefined&&PRODUCTS[i].img?'<img src="img/c/'+pid+'.webp" alt="" loading="lazy" decoding="async">':''; }).join('');
-      if(fan&&!CATDESC[c]) return '<button type="button" class="cat photo" data-cat="'+esc(c)+'"><span class="cat-txt"><b>'+esc(c)+'</b><span class="cat-n">'+n+' products</span></span><span class="duo" aria-hidden="true">'+fan+'</span></button>';
-      if(fan) return '<button type="button" class="cat feat" data-cat="'+esc(c)+'"><span class="cat-txt"><span><b>'+esc(c)+'</b><em>'+esc(CATDESC[c]||'')+'</em></span><span class="cat-go"><i>'+ARROW+'</i><span>'+n+' products</span></span></span><span class="fan" aria-hidden="true">'+fan+'</span></button>';
-      return '<button type="button" class="cat mini" data-cat="'+esc(c)+'"><span class="ic" aria-hidden="true">'+icon(c)+'</span><span><b>'+esc(c)+'</b><span>'+n+' products</span></span></button>';
+      var n=PRODUCTS.filter(function(p){ return p.cat===c; }).length,bigT=!!CATDESC[c];
+      var pix=(FAN[c]||[]).map(function(pid){ var i=BYPID[pid]; return i!==undefined&&PRODUCTS[i].img?'<img src="img/c/'+pid+'.webp" alt="" loading="lazy" decoding="async" width="440" height="440">':''; }).join('');
+      return '<button type="button" class="tile '+(bigT?'big':'sm')+'" data-cat="'+esc(c)+'"><span class="tile-txt"><span><b>'+esc(c)+'</b>'+(bigT?'<em>'+esc(CATDESC[c])+'</em>':'')+'</span><span class="tile-n">'+n+' products'+ARROW+'</span></span>'+(pix?'<span class="tile-pix" aria-hidden="true">'+pix+'</span>':'')+'</button>';
     }).join('');
-    each('.cat',function(b){ b.addEventListener('click',function(){ q.value=''; hq.value=''; openCat(b.getAttribute('data-cat'),true); }); },catsEl);
+    each('.tile',function(b){ b.addEventListener('click',function(){ q.value=''; hq.value=''; openCat(b.getAttribute('data-cat'),true); }); },catsEl);
   }
 
   /* Results */
@@ -1611,6 +1794,204 @@ dialog::backdrop{background:rgba(5,14,34,.74);}
     tabs.addEventListener('click',function(e){ var c=e.target.closest('.chip'); if(c) show(+c.getAttribute('data-n')); });
     show(0);
   })();
+
+  /* ================= Saved orders, kits, Dolphin parts finder and the "this month" panel ================= */
+  function openType(cat,type){ q.value=''; hq.value=''; activeCat=cat; typeCat=cat; activeType=type||null; setChip(cat); renderList(); toResults(); }
+  function photoBtn(i){ var p=PRODUCTS[i]; return '<button type="button" data-qv="'+i+'" aria-label="View '+esc(p.name)+'"><img src="'+esc(mid(p))+'" alt="" loading="lazy" decoding="async" width="400" height="400"></button>'; }
+  function idxOf(pids,needPhoto){ return pids.map(function(pid){ return BYPID[pid]; }).filter(function(i){ return i!==undefined&&(!needPhoto||PRODUCTS[i].img); }); }
+
+  /* SAVED ORDERS: named copies of the order list, kept in this browser only. */
+  var usuals=[]; try{ usuals=JSON.parse(localStorage.getItem('ns-usuals')||'[]'); if(!Array.isArray(usuals)) usuals=[]; }catch(e){ usuals=[]; }
+  usuals=usuals.filter(function(u){ return u&&typeof u.name==='string'&&Array.isArray(u.items)&&u.items.length; }).slice(0,12);
+  var usualAsk=null;
+  function saveUsuals(){ try{ localStorage.setItem('ns-usuals',JSON.stringify(usuals)); }catch(e){} }
+  function loadUsual(i,merge){
+    var u=usuals[i]; if(!u) return;
+    if(!merge) cart=[];
+    u.items.forEach(function(c){ if(!c||typeof c.name!=='string') return; var n=Math.max(1,parseInt(c.qty,10)||1); setQty(c.name,(merge?qtyOf(c.name):0)+n); });
+    usualAsk=null; render(); bump(); track('usual_load',{lines:u.items.length});
+    var body=drawer.querySelector('.drawer-body'); if(body) body.scrollTop=0;
+  }
+  function paintReorder(){
+    var r=$('reorder'); if(!r) return;
+    r.hidden=!usuals.length;
+    r.innerHTML=usuals.length?'<span>Reorder</span>'+usuals.slice(0,3).map(function(u,i){ return '<button type="button" data-reorder="'+i+'">'+esc(u.name)+'</button>'; }).join(''):'';
+  }
+  function paintUsuals(){
+    var box=$('usuals'); if(!box) return;
+    box.hidden=!usuals.length&&!cart.length;
+    $('usual-save').hidden=!cart.length;
+    $('usuals-h').hidden=!usuals.length;
+    $('usual-list').innerHTML=usuals.map(function(u,i){
+      var n=u.items.length,units=u.items.reduce(function(a,c){ return a+(parseInt(c.qty,10)||0); },0),ask=usualAsk&&usualAsk.i===i?usualAsk.mode:'';
+      var act=ask==='load'?'<div class="ask"><span>Your list already has items in it.</span><button type="button" class="add" data-uact="replace" data-u="'+i+'">Replace it</button><button type="button" class="add" data-uact="merge" data-u="'+i+'">Add to it</button><button type="button" class="txt" data-uact="cancel">Cancel</button></div>'
+        :ask==='del'?'<div class="ask"><span>Delete this saved order?</span><button type="button" class="add" data-uact="delyes" data-u="'+i+'">Delete</button><button type="button" class="txt" data-uact="cancel">Keep it</button></div>'
+        :'<div class="usual-act"><button type="button" class="add" data-uact="load" data-u="'+i+'" aria-label="Load saved order '+esc(u.name)+'">Load</button><button type="button" class="txt" data-uact="del" data-u="'+i+'" aria-label="Delete saved order '+esc(u.name)+'">Delete</button></div>';
+      return '<div class="usual"><div><b>'+esc(u.name)+'</b><small>'+n+(n===1?' line, ':' lines, ')+units+(units===1?' item':' items')+'</small></div>'+act+'</div>';
+    }).join('');
+    paintReorder();
+  }
+  hooks.push(paintUsuals);
+  $('usual-save').addEventListener('submit',function(e){
+    e.preventDefault();
+    var inp=$('usual-name'),name=inp.value.trim().slice(0,40);
+    if(!name){ inp.focus(); return; }
+    if(!cart.length) return;
+    var items=cart.map(function(c){ return {name:c.name,qty:c.qty}; }),hit=-1;
+    usuals.forEach(function(u,i){ if(u.name.toLowerCase()===name.toLowerCase()) hit=i; });
+    if(hit>-1) usuals[hit]={name:name,items:items}; else { usuals.unshift({name:name,items:items}); usuals=usuals.slice(0,12); }
+    saveUsuals(); inp.value=''; usualAsk=null; paintUsuals();
+    $('usual-msg').textContent=(hit>-1?'Updated “':'Saved “')+name+'”. Load it here next time.';
+    track('usual_save',{lines:items.length});
+  });
+  function usualFocus(){ var b=$('usual-list').querySelector('.ask button,.usual-act button'); if(b) b.focus(); }
+
+  /* KITS: one-tap bundles. Each kit is a list of product IDs; edit the lists to change what a kit holds. */
+  var KITS=[
+    {name:'Coffee cart kit',say:'Cups, lids, carry trays, straws and till rolls for a coffee window or market cart.',pids:[128696,128630,128631,125017,130597,135382,134998]},
+    {name:'Takeaway kitchen kit',say:'Bowls, sauce cups, sandwich wedges, cutlery, plates, wrap and docket books.',pids:[125377,135156,128635,131709,131708,128896,124817,132267]},
+    {name:'Motel housekeeping restock',say:'Toilet paper, hand towel, tissues, hand wash, bin liners, air freshener and laundry powder.',pids:[129713,129009,129325,129169,128647,126125,124484]},
+    {name:'Salt pool season kit',say:'Salt, acid, buffer, algae control and phosphate remover. Bring a water sample and we’ll tell you how much of each.',pids:[127553,128909,127502,133831,127504]},
+    {name:'Jam and preserving kit',say:'Kilner jam pan, funnels, jars and spare seals.',pids:[125752,132527,133072,125817,125818,133071,125913]},
+    {name:'Home butcher kit',say:'Sharpening steel, cut-resistant glove, twine, tying needle and vac bags.',pids:[128544,134744,130146,130646,128767,128387]}
+  ];
+  KITS.forEach(function(k){ k.items=idxOf(k.pids,false); });
+  KITS=KITS.filter(function(k){ return k.items.length>=3; });
+  function kitIn(k){ return k.items.every(function(i){ return qtyOf(labelFor(PRODUCTS[i]))>0; }); }
+  function kitAct(k,n){ return kitIn(k)?'<button type="button" class="add in" data-openlist>In your order list. View it</button>':'<button type="button" class="add" data-kit="'+n+'">Add all '+k.items.length+' to order list</button>'; }
+  function paintKits(){
+    var g=$('kitgrid'); if(!g) return;
+    if(!KITS.length){ $('kits').hidden=true; return; }
+    g.innerHTML=KITS.map(function(k,n){
+      var pix=k.items.filter(function(i){ return PRODUCTS[i].img; }).slice(0,4).map(photoBtn).join('');
+      return '<article class="kit">'+(pix?'<div class="kit-pix">'+pix+'</div>':'')+'<div class="kit-body"><h3>'+esc(k.name)+'</h3><p>'+esc(k.say)+'</p>'+
+        '<details><summary>What’s in it ('+k.items.length+')</summary><ul>'+k.items.map(function(i){ var p=PRODUCTS[i]; return '<li><button type="button" data-qv="'+i+'">'+esc(p.name)+'</button><span>'+esc(p.desc)+'</span></li>'; }).join('')+'</ul></details></div>'+
+        '<div class="kit-act" data-kitact="'+n+'">'+kitAct(k,n)+'</div></article>';
+    }).join('');
+  }
+  hooks.push(function(){ each('[data-kitact]',function(w){ var n=+w.getAttribute('data-kitact'),html=kitAct(KITS[n],n); if(w.innerHTML!==html) w.innerHTML=html; }); });
+  function addKit(n){
+    var k=KITS[n]; if(!k) return;
+    k.items.forEach(function(i){ var l=labelFor(PRODUCTS[i]); if(!qtyOf(l)) setQty(l,1); });
+    render(); bump(); toast('Added '+k.name+': '+k.items.length+' items'); track('add_kit',{kit:k.name});
+  }
+
+  /* DOLPHIN PARTS FINDER. Parts are matched to a robot by the model code in the part name (M1, M2, Dyn, IO, Diag, Wave),
+     plus FAM_EXTRA for parts whose fit has been checked by SKU. A part with no model code is listed under "Other parts". */
+  var FAMS=[
+    ['s1','S50, S100, E10, X20',/\bM1\b|S100|\bS50\b|\bX20\b|\bE10\b|S Line/,130886],
+    ['s2','S200, S300, X30, X40',/\bM2i?\b|S300|S200|\bX30\b|\bX40\b|S Line/,127374],
+    ['m4','M400, M500, M4, M5',/\bDyn\b|M400|M500|\bM4\b|\bM5\b|M5000/,132385],
+    ['m6','M600, M700',/M600|M700|\bIO\b/,130769],
+    ['diag','M3 and Diagnostic',/\bDiag\b|\bM3\b/,127365],
+    ['wave','Wave commercial',/\bWave\b/,127373],
+    ['other','Other parts',null,0]
+  ];
+  var FAM_EXTRA={'9985006':['m4'],'9991432-ASSY':['m4'],'9980731':['m4'],'9980753':['m4'],'9980891':['m4'],'9995679-ASSY':['m4']};
+  var KINDS=[['Seals, screws and other parts',/seal|o-ring|screw|warranty|desiccant/i],['Filters',/filter|cartridge|basket|panels/i],['Brushes',/brush|roller/i],['Tracks, wheels and gears',/track|wheel|bearing|pulley|gear|spindle|bushing|cork/i],['Motors, power and cables',/motor|impeller|power supply|card|cable|loom|MBU cover/i]];
+  var KIND_ORDER=['Filters','Brushes','Tracks, wheels and gears','Motors, power and cables','Seals, screws and other parts'];
+  var famIdx={},famSel=null,kindSel=null,PARTRE=/^#parts(?:=([a-z0-9]+))?$/;
+  function partKind(p){ for(var k=0;k<KINDS.length;k++){ if(KINDS[k][1].test(p.name)) return KINDS[k][0]; } return KINDS[0][0]; }
+  FAMS.forEach(function(f){ famIdx[f[0]]=[]; });
+  PRODUCTS.forEach(function(p,i){
+    if(p.type!=='Dolphin parts and accessories') return;
+    var hit=(FAM_EXTRA[p.sku]||[]).slice();
+    FAMS.forEach(function(f){ if(f[2]&&f[2].test(p.name)&&hit.indexOf(f[0])<0) hit.push(f[0]); });
+    if(!hit.length) hit=['other'];
+    hit.forEach(function(k){ if(famIdx[k]) famIdx[k].push(i); });
+  });
+  function famLabel(key){ var f=FAMS.filter(function(x){ return x[0]===key; })[0]; return f?f[1]:''; }
+  function paintFams(){
+    var el=$('fams'); if(!el) return;
+    var live=FAMS.filter(function(f){ return famIdx[f[0]].length; });
+    if(!live.length){ $('parts').hidden=true; return; }
+    el.innerHTML=live.map(function(f){
+      var ri=BYPID[f[3]],rp=ri!==undefined?PRODUCTS[ri]:null,n=famIdx[f[0]].length;
+      return '<button type="button" class="fam" data-fam="'+f[0]+'" aria-pressed="'+(famSel===f[0])+'"><span class="ph">'+(rp&&rp.img?'<img src="'+esc(rp.img)+'" alt="" loading="lazy" decoding="async" width="56" height="56">':icon('Pool'))+'</span><span><b>'+esc(f[1])+'</b><i>'+n+(n===1?' part':' parts')+'</i></span></button>';
+    }).join('');
+  }
+  function partRow(i){
+    var p=PRODUCTS[i];
+    return '<div class="prow"><button type="button" class="pthumb'+(p.img?'':' ph')+'" data-qv="'+i+'" aria-label="View '+esc(p.name)+'">'+(p.img?'<img src="'+esc(p.img)+'" alt="" loading="lazy" decoding="async" width="68" height="68">':icon('Pool'))+'</button>'+
+      '<div class="pmain"><button type="button" class="pname" data-qv="'+i+'">'+esc(p.name)+'</button></div>'+
+      '<div class="pcodes"><span>SKU<code>'+esc(p.sku)+'</code></span></div>'+ctlw(i)+'</div>';
+  }
+  function paintParts(){
+    var el=$('partlist'); if(!el) return;
+    each('.fam',function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-fam')===famSel?'true':'false'); });
+    if(!famSel||!famIdx[famSel]){ el.innerHTML=''; return; }
+    var by={},kinds=[];
+    famIdx[famSel].forEach(function(i){ var k=partKind(PRODUCTS[i]); (by[k]=by[k]||[]).push(i); });
+    KIND_ORDER.forEach(function(k){ if(by[k]){ kinds.push(k); by[k].sort(function(a,b){ return COLL.compare(PRODUCTS[a].name,PRODUCTS[b].name)||a-b; }); } });
+    if(kinds.indexOf(kindSel)<0) kindSel=null;
+    var html=kinds.length>1?'<div class="tjump" role="group" aria-label="Narrow by kind of part"><button type="button" data-kind="" aria-pressed="'+(kindSel===null)+'">All <span>'+famIdx[famSel].length+'</span></button>'+kinds.map(function(k){ return '<button type="button" data-kind="'+esc(k)+'" aria-pressed="'+(kindSel===k)+'">'+esc(k)+' <span>'+by[k].length+'</span></button>'; }).join('')+'</div>':'';
+    kinds.forEach(function(k){ if(kindSel&&k!==kindSel) return; html+='<div class="grp"><h3>'+esc(k)+'</h3><span>'+by[k].length+(by[k].length===1?' part':' parts')+'</span></div>'+by[k].map(partRow).join(''); });
+    html+='<div class="parts-fine"><p>'+(famSel==='other'?'These fit more than one robot. Tell us your model and we’ll match the right one.':'These are the parts we list for this robot. Not sure? Send us the model and serial number and we’ll check it fits before you collect.')+'</p><a class="btn btn-gold btn-sm" href="#contact" data-partask>Ask about a part</a></div>';
+    el.innerHTML=html;
+  }
+  function pickFam(key,scroll){
+    famSel=famIdx[key]&&famIdx[key].length?key:null; kindSel=null; paintParts();
+    try{ if(famSel&&history.replaceState&&!LISTRE.test(location.hash)) history.replaceState(history.state,'','#parts='+famSel); }catch(e){}
+    if(scroll){ var y=$('parts').getBoundingClientRect().top+window.scrollY-hdr.offsetHeight-14; window.scrollTo(0,Math.max(0,y)); }
+    if(famSel) track('parts_robot',{robot:famLabel(famSel)});
+  }
+
+  /* THIS MONTH: one panel that changes with the Tablelands year. Edit the words, links or photo IDs here. */
+  var KK='Kitchen & knives',CP='Catering & packaging';
+  var SEASONS={
+    wet:{h:'Wet season is hard on pools.',say:'Heavy rain thins out chlorine and can turn a pool green. Bring a water sample: testing is $9, or free with any pool product.',pix:[127553,133831,127321,132385],
+      go:[['Pool chemicals',{c:'Pool',t:'Pool chemicals'}],['Salt pool season kit',{href:'#kits'}],['Book a green-pool clean',{href:'#contact',topic:'Pool servicing, clean or repair'}]]},
+    jam:{h:'Jam, pickles and preserves.',say:'Kilner jars, seals, funnels and jam pans for whatever the garden is giving you.',pix:[125752,125817,132527,125767],
+      go:[['Kilner jars and preserving',{c:'Jars, bottles & caps',t:'Kilner jars and preserving'}],['Jam and preserving kit',{href:'#kits'}],['All jars, bottles and caps',{c:'Jars, bottles & caps'}]]},
+    winter:{h:'Cold Tablelands nights, slow cooking.',say:'Casseroles, roasters, teapots and a sharp knife for the prep.',pix:[129988,128732,129109,124845],
+      go:[['Cookware',{c:KK,t:'Cookware'}],['Tea and coffee',{c:KK,t:'Tea and coffee'}],['Knives',{c:KK,t:'Knives'}],['Sharpening',{c:KK,t:'Sharpening'}]]},
+    pool:{h:'Get the pool ready for summer.',say:'Test the water, check the filter and let a Dolphin do the cleaning.',pix:[132385,135535,127553,128909],
+      go:[['See the Dolphin line-up',{href:'#pool'}],['Parts for your Dolphin',{href:'#parts'}],['Pool chemicals',{c:'Pool',t:'Pool chemicals'}],['Book a service',{href:'#contact',topic:'Pool servicing, clean or repair'}]]},
+    bake:{h:'Christmas baking starts now.',say:'Cookie cutters, tins, cake boards, boxes and napkins.',pix:[124936,130982,128727,128884],
+      go:[['Bakeware',{c:KK,t:'Bakeware'}],['Cake boards',{c:CP,t:'Cake boards'}],['Cake boxes and trays',{c:CP,t:'Cake boxes and trays'}],['Napkins',{c:CP,t:'Napkins'}]]},
+    xmas:{h:'Christmas lunch, sorted.',say:'Napkins, glasses, roasting pans and cookie cutters for the big day.',pix:[132209,132726,129109,124929],
+      go:[['Napkins',{c:CP,t:'Napkins'}],['Glassware and bar',{c:KK,t:'Glassware and bar'}],['Cookware',{c:KK,t:'Cookware'}],['Bakeware',{c:KK,t:'Bakeware'}]]}
+  };
+  var SEASON_BY_MONTH=['wet','wet','wet','jam','jam','winter','winter','winter','pool','pool','bake','xmas'];
+  function paintSeason(){
+    var card=$('season-card'); if(!card) return;
+    var m=qldNow().getMonth(),s=SEASONS[SEASON_BY_MONTH[m]]; if(!s) return;
+    var pix=idxOf(s.pix,true).map(photoBtn).join('');
+    card.innerHTML='<div><p class="by">'+MONTHS[m]+' at Northern Suppliers</p><h2>'+esc(s.h)+'</h2><p class="say">'+esc(s.say)+'</p><div class="season-links">'+s.go.map(function(g,n){
+      var cls='btn btn-sm '+(n===0?'btn-gold':'btn-glass'),o=g[1];
+      return o.href?'<a class="'+cls+'" href="'+esc(o.href)+'"'+(o.topic?' data-stopic="'+esc(o.topic)+'"':'')+'>'+esc(g[0])+'</a>':'<button type="button" class="'+cls+'" data-go-cat="'+esc(o.c)+'"'+(o.t?' data-go-type="'+esc(o.t)+'"':'')+'>'+esc(g[0])+'</button>';
+    }).join('')+'</div></div>'+(pix?'<div class="season-pix">'+pix+'</div>':'');
+    $('season').hidden=false;
+  }
+
+  document.addEventListener('click',function(e){
+    var t=e.target.closest&&e.target.closest('[data-go-cat],[data-kit],[data-fam],[data-kind],[data-reorder],[data-stopic],[data-uact],[data-partask]'); if(!t) return;
+    if(t.hasAttribute('data-go-cat')) openType(t.getAttribute('data-go-cat'),t.getAttribute('data-go-type'));
+    else if(t.hasAttribute('data-kit')) addKit(+t.getAttribute('data-kit'));
+    else if(t.hasAttribute('data-fam')) pickFam(t.getAttribute('data-fam')===famSel?null:t.getAttribute('data-fam'));
+    else if(t.hasAttribute('data-kind')){ kindSel=t.getAttribute('data-kind')||null; paintParts(); var on=$('partlist').querySelector('.tjump [aria-pressed=true]'); if(on) on.focus(); }
+    else if(t.hasAttribute('data-stopic')) $('f-topic').value=t.getAttribute('data-stopic');
+    else if(t.hasAttribute('data-partask')){ $('f-topic').value='Dolphin pool cleaners'; if(!$('f-msg').value.trim()) $('f-msg').value='Dolphin part enquiry\nRobot: '+(famSel&&famSel!=='other'?famLabel(famSel):'')+'\nSerial number: \nPart needed: '; }
+    else if(t.hasAttribute('data-reorder')){
+      var ri=+t.getAttribute('data-reorder');
+      if(cart.length){ usualAsk={i:ri,mode:'load'}; openDrawer(); var row=$('usual-list').children[ri]; if(row){ row.scrollIntoView({block:'nearest'}); usualFocus(); } }
+      else { loadUsual(ri,false); openDrawer(); }
+    }
+    else if(t.hasAttribute('data-uact')){
+      var a=t.getAttribute('data-uact'),ui=+t.getAttribute('data-u');
+      if(a==='load'){ if(cart.length){ usualAsk={i:ui,mode:'load'}; paintUsuals(); usualFocus(); } else loadUsual(ui,false); }
+      else if(a==='replace') loadUsual(ui,false);
+      else if(a==='merge') loadUsual(ui,true);
+      else if(a==='del'){ usualAsk={i:ui,mode:'del'}; paintUsuals(); usualFocus(); }
+      else if(a==='delyes'){ usuals.splice(ui,1); saveUsuals(); usualAsk=null; paintUsuals(); $('usual-msg').textContent='Deleted.'; }
+      else { usualAsk=null; paintUsuals(); }
+    }
+  });
+
+  paintSeason(); paintKits(); paintFams();
+  drawer.addEventListener('close',function(){ usualAsk=null; $('usual-msg').textContent=''; });
+  window.addEventListener('hashchange',function(){ var m=PARTRE.exec(location.hash); if(m&&m[1]&&m[1]!==famSel) pickFam(m[1],true); });
+  (function(){ var m=PARTRE.exec(location.hash); if(m){ if(m[1]) pickFam(m[1]); setTimeout(function(){ var p=$('parts'); if(p&&!p.hidden){ var y=p.getBoundingClientRect().top+window.scrollY-hdr.offsetHeight-14; window.scrollTo(0,Math.max(0,y)); } },0); } })();
 
   renderCats(); render(); renderList();
   navApplying=false; if(LISTRE.test(location.hash)){ applyHash(false); setTimeout(toResults,0); }
