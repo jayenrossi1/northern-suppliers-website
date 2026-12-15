@@ -650,7 +650,7 @@ dialog::backdrop{background:rgba(5,14,34,.74);}
 
 /* ===== Restyle, Dec 2026: flat trade-counter look. Navy ground, white product tiles, squarer corners, no gloss or glows.
    Gold stays the one colour for things you press. Rules here override the older ones above. ===== */
-:root{--r-xl:16px;--r-l:12px;--r-m:10px;--r-s:8px;--surface:#102c63;--surface-2:#102c63;--bg:#081b42;
+:root{--r-xl:16px;--r-l:12px;--r-m:10px;--r-s:8px;--surface:#1a4a9e;--surface-2:#1a4a9e;--bg:#081b42;--line:#3a66b8;--line-strong:#8ea9dd;--link:#ffcb5c;--muted:#cbd8f3;
   --sh-1:0 1px 2px rgba(2,8,24,.3),0 10px 24px -14px rgba(2,8,24,.6);--sh-2:0 2px 4px rgba(2,8,24,.3),0 18px 34px -16px rgba(2,8,24,.7);
   --gloss:inset 0 0 0 1px rgba(141,180,240,.2)}
 body{background:var(--bg)}
@@ -665,9 +665,9 @@ h1,h2,h3{font-weight:700;letter-spacing:-.022em}
 .hsbtn{box-shadow:none}
 .hsearch-field{border-radius:14px}
 .hsearch .btn{border-radius:10px}
-.steps{background:#17479a;box-shadow:none}
-.lineup{background:#0b2a66;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
-.hstores{background:rgba(10,40,104,.95);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),var(--sh-2)}
+.steps{background:var(--surface);box-shadow:inset 0 0 0 2px var(--gold)}
+.lineup{background:var(--surface);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.hstores{background:rgba(26,74,158,.96);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),var(--sh-2)}
 .drawer{background:#0d2757}
 .perk .ic{background:var(--blue);box-shadow:none;border-radius:10px}
 .svc-sec::before,.floaty,.about::before,.contact::before,.contact::after{display:none}
@@ -712,7 +712,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.022em}
 
 /* This month */
 .season-sec{padding-block:clamp(1.75rem,4vw,3rem) 0}
-.season{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(1.25rem,3vw,2.5rem);align-items:center;border-radius:var(--r-xl);padding:clamp(1.3rem,3vw,2.4rem);background:#12408f;color:#fff;box-shadow:var(--sh-1),inset 0 0 0 1px rgba(255,255,255,.14)}
+.season{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(1.25rem,3vw,2.5rem);align-items:center;border-radius:var(--r-xl);padding:clamp(1.3rem,3vw,2.4rem);background:var(--surface);color:#fff;box-shadow:var(--sh-1),inset 0 0 0 1px rgba(255,255,255,.14)}
 .season .by{font-size:1rem;font-weight:600;color:var(--gold-on-blue)}
 .season h2{font-size:clamp(1.7rem,3.1vw,2.5rem);margin:.3rem 0 .55rem}
 .season .say{font-size:1.1rem;color:rgba(255,255,255,.9);max-width:46ch;text-wrap:pretty}
@@ -767,7 +767,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.022em}
 .fam b{font-family:var(--display);font-weight:700;font-size:1.02rem;line-height:1.2;display:block}
 .fam i{font-style:normal;font-size:.88rem;opacity:.85}
 .partlist{margin-top:.6rem}
-.parts-note{margin-top:1.5rem;padding:1.15rem 1.25rem;border-radius:var(--r-l);background:rgba(4,20,58,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);display:grid;gap:.85rem}
+.parts-note{margin-top:1.5rem;padding:1.15rem 1.25rem;border-radius:var(--r-l);background:rgba(4,20,58,.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);display:grid;gap:.85rem}
 .parts-note h4{margin:0;font-family:var(--display);font-weight:700;font-size:1.12rem;letter-spacing:-.015em;line-height:1.2;color:#fff}
 .parts-note-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem 1.8rem}
 .parts-note p{font-size:.98rem;line-height:1.5;color:var(--on-blue-muted)}
@@ -1327,7 +1327,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.022em}
     </div>
     <p class="wordmark" aria-hidden="true">Northern Suppliers</p>
     <div class="ftr-base">
-      <p>&copy; <span id="year">2026</span> Northern Suppliers Pty Ltd. Mareeba and Atherton, Queensland. <span class="stamp">Site updated 16 Dec 2026, 9:30 am</span></p>
+      <p>&copy; <span id="year">2026</span> Northern Suppliers Pty Ltd. Mareeba and Atherton, Queensland. <span class="stamp">Site updated 16 Dec 2026, 9:36 am</span></p>
       <details class="privacy" id="privacy">
         <summary>Privacy</summary>
         <p>When you send an enquiry, we get what you typed (name, phone, email, message, any attachment) and use it only to reply. We keep it with our normal business records. We never sell or share it, and we don't add you to a mailing list.</p>
