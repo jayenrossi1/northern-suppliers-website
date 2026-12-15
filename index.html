@@ -726,7 +726,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.022em}
 
 /* Kits */
 .kits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}
-.kit{display:grid;grid-template-rows:auto 1fr auto;border-radius:var(--r-l);overflow:hidden;background:var(--surface);box-shadow:var(--sh-1),var(--gloss)}
+.kit{content-visibility:auto;contain-intrinsic-size:auto 420px;display:grid;grid-template-rows:auto 1fr auto;border-radius:var(--r-l);overflow:hidden;background:var(--surface);box-shadow:var(--sh-1),var(--gloss)}
 .kit-pix{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff}
 .kit-pix button{all:unset;box-sizing:border-box;cursor:pointer;aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
 .kit-pix button + button{border-left:1px solid #e3e9f5}
@@ -1327,7 +1327,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.022em}
     </div>
     <p class="wordmark" aria-hidden="true">Northern Suppliers</p>
     <div class="ftr-base">
-      <p>&copy; <span id="year">2026</span> Northern Suppliers Pty Ltd. Mareeba and Atherton, Queensland. <span class="stamp">Site updated 16 Dec 2026, 9:36 am</span></p>
+      <p>&copy; <span id="year">2026</span> Northern Suppliers Pty Ltd. Mareeba and Atherton, Queensland. <span class="stamp">Site updated 16 Dec 2026, 9:47 am</span></p>
       <details class="privacy" id="privacy">
         <summary>Privacy</summary>
         <p>When you send an enquiry, we get what you typed (name, phone, email, message, any attachment) and use it only to reply. We keep it with our normal business records. We never sell or share it, and we don't add you to a mailing list.</p>
@@ -1882,7 +1882,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.022em}
 
   /* ================= Saved orders, kits, Dolphin parts finder and the "this month" panel ================= */
   function openType(cat,type){ q.value=''; hq.value=''; activeCat=cat; typeCat=cat; activeType=type||null; setChip(cat); renderList(); toResults(); }
-  function photoBtn(i){ var p=PRODUCTS[i]; return '<button type="button" data-qv="'+i+'" aria-label="View '+esc(p.name)+'"><img src="'+esc(mid(p))+'" alt="" loading="lazy" decoding="async" width="400" height="400"></button>'; }
+  function photoBtn(i,small){ var p=PRODUCTS[i]; return '<button type="button" data-qv="'+i+'" aria-label="View '+esc(p.name)+'"><img src="'+esc(p.img)+'"'+(small?'':' srcset="'+esc(p.img)+' 160w, '+esc(mid(p))+' 400w" sizes="(max-width:760px) 22vw, 160px"')+' alt="" loading="lazy" decoding="async" width="160" height="160"></button>'; }
   function idxOf(pids,needPhoto){ return pids.map(function(pid){ return BYPID[pid]; }).filter(function(i){ return i!==undefined&&(!needPhoto||PRODUCTS[i].img); }); }
 
   /* SAVED ORDERS: named copies of the order list, kept in this browser only. */
@@ -1948,7 +1948,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.022em}
     var g=$('kitgrid'); if(!g) return;
     if(!KITS.length){ $('kits').hidden=true; return; }
     g.innerHTML=KITS.map(function(k,n){
-      var pix=k.items.filter(function(i){ return PRODUCTS[i].img; }).slice(0,4).map(photoBtn).join('');
+      var pix=k.items.filter(function(i){ return PRODUCTS[i].img; }).slice(0,4).map(function(i){ return photoBtn(i,true); }).join('');
       return '<article class="kit">'+(pix?'<div class="kit-pix">'+pix+'</div>':'')+'<div class="kit-body"><h3>'+esc(k.name)+'</h3><p>'+esc(k.say)+'</p>'+
         '<details><summary>What’s in it ('+k.items.length+')</summary><ul>'+k.items.map(function(i){ var p=PRODUCTS[i]; return '<li><button type="button" data-qv="'+i+'">'+esc(p.name)+'</button><span>'+esc(p.desc)+'</span></li>'; }).join('')+'</ul></details></div>'+
         '<div class="kit-act" data-kitact="'+n+'">'+kitAct(k,n)+'</div></article>';
@@ -2041,7 +2041,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.022em}
   function paintSeason(){
     var card=$('season-card'); if(!card) return;
     var m=qldNow().getMonth(),s=SEASONS[SEASON_BY_MONTH[m]]; if(!s) return;
-    var pix=idxOf(s.pix,true).map(photoBtn).join('');
+    var pix=idxOf(s.pix,true).map(function(i){ return photoBtn(i); }).join('');
     card.innerHTML='<div><p class="by">'+MONTHS[m]+' at Northern Suppliers</p><h2>'+esc(s.h)+'</h2><p class="say">'+esc(s.say)+'</p><div class="season-links">'+s.go.map(function(g,n){
       var cls='btn btn-sm '+(n===0?'btn-gold':'btn-glass'),o=g[1];
       return o.href?'<a class="'+cls+'" href="'+esc(o.href)+'"'+(o.topic?' data-stopic="'+esc(o.topic)+'"':'')+'>'+esc(g[0])+'</a>':'<button type="button" class="'+cls+'" data-go-cat="'+esc(o.c)+'"'+(o.t?' data-go-type="'+esc(o.t)+'"':'')+'>'+esc(g[0])+'</button>';
@@ -2073,10 +2073,12 @@ h1,h2,h3{font-weight:700;letter-spacing:-.022em}
     }
   });
 
-  paintSeason(); paintKits(); paintFams();
+  paintSeason();
   drawer.addEventListener('close',function(){ usualAsk=null; $('usual-msg').textContent=''; });
   window.addEventListener('hashchange',function(){ var m=PARTRE.exec(location.hash); if(m&&m[1]&&m[1]!==famSel) pickFam(m[1],true); });
-  (function(){ var m=PARTRE.exec(location.hash); if(m){ if(m[1]) pickFam(m[1]); setTimeout(function(){ var p=$('parts'); if(p&&!p.hidden){ var y=p.getBoundingClientRect().top+window.scrollY-hdr.offsetHeight-14; window.scrollTo(0,Math.max(0,y)); } },0); } })();
+  function lateParts(){ paintKits(); paintFams(); render(); var m=PARTRE.exec(location.hash); if(m){ if(m[1]) pickFam(m[1]); setTimeout(function(){ var p=$('parts'); if(p&&!p.hidden){ var y=p.getBoundingClientRect().top+window.scrollY-hdr.offsetHeight-14; window.scrollTo(0,Math.max(0,y)); } },0); } }
+  var idle=window.requestIdleCallback?function(f){ requestIdleCallback(f,{timeout:1200}); }:function(f){ setTimeout(f,150); };
+  if(location.hash) lateParts(); else idle(lateParts);
 
   /* ================= Dolphin matcher, product links, delivery countdown, list sharing, pool calculator, buy again ================= */
   var coarse=!!(window.matchMedia&&window.matchMedia('(pointer:coarse)').matches);
@@ -2224,7 +2226,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.022em}
   });
   drawer.addEventListener('close',function(){ $('shared-msg').textContent=''; });
   window.addEventListener('hashchange',function(){ if(!openFromHash()) listFromHash(); });
-  paintAgain(); paintMatch();
+  paintAgain(); if(location.hash) paintMatch(); else idle(paintMatch);
   setTimeout(function(){ if(!openFromHash()) listFromHash(); },0);
 
   renderCats(); render(); renderList();
