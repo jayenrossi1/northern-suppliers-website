@@ -677,10 +677,10 @@ h1,h2,h3{font-weight:700;letter-spacing:-.022em}
 
 /* Category tiles: white, with the real products on them */
 .cats{gap:.9rem}
-.tile{all:unset;box-sizing:border-box;cursor:pointer;position:relative;overflow:hidden;display:grid;background:var(--tile);color:var(--tile-ink);border-radius:var(--r-l);box-shadow:var(--sh-1);transition:box-shadow .12s}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;position:relative;overflow:hidden;display:grid;background:#1a4a9e;color:#fff;border-radius:var(--r-l);box-shadow:var(--sh-1),inset 0 0 0 1px rgba(255,255,255,.16);transition:box-shadow .12s,background .12s}
 .tile:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .tile::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--gold);transform:scaleY(0);transform-origin:bottom;transition:transform .12s var(--ease)}
-.tile:hover{box-shadow:var(--sh-2)}
+.tile:hover{background:#1f55b3;box-shadow:var(--sh-2),inset 0 0 0 1px rgba(255,255,255,.3)}
 .tile:hover::after{transform:none}
 .tile.big{grid-column:span 6;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);height:236px}
 .tile.sm{grid-column:span 4;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:156px}
@@ -688,13 +688,13 @@ h1,h2,h3{font-weight:700;letter-spacing:-.022em}
 .tile.sm .tile-txt{padding:1.15rem 0 1.05rem 1.25rem}
 .tile-txt b{font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,2.3vw,1.95rem);letter-spacing:-.022em;line-height:1.05;display:block}
 .tile.sm .tile-txt b{font-size:clamp(1.12rem,1.55vw,1.3rem);line-height:1.12}
-.tile-txt em{font-style:normal;display:block;margin-top:.5rem;font-size:1rem;line-height:1.4;color:var(--tile-muted)}
-.tile-n{display:inline-flex;align-items:center;gap:.45rem;font-weight:600;font-size:.95rem;color:#1d57b0;white-space:nowrap}
+.tile-txt em{font-style:normal;display:block;margin-top:.5rem;font-size:1rem;line-height:1.4;color:rgba(255,255,255,.88)}
+.tile-n{display:inline-flex;align-items:center;gap:.45rem;font-weight:600;font-size:.95rem;color:var(--gold-on-blue);white-space:nowrap}
 .tile-n svg{width:17px;height:17px;flex:none;transition:transform .12s var(--ease)}
 .tile:hover .tile-n svg{transform:translateX(4px)}
 .tile-pix{display:flex;align-items:flex-end;justify-content:flex-end;gap:3%;padding:1.1rem 1.2rem 1.1rem .5rem;min-width:0}
-.tile-pix img{flex:1 1 0;width:0;min-width:0;height:auto;aspect-ratio:1;object-fit:contain;object-position:50% 100%}
-.tile.big .tile-pix{overflow:hidden;min-height:0;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:.4rem .6rem;padding:1rem 1.2rem 1rem .5rem;align-items:stretch}
+.tile-pix img{filter:drop-shadow(0 8px 9px rgba(2,14,48,.38));flex:1 1 0;width:0;min-width:0;height:auto;aspect-ratio:1;object-fit:contain;object-position:50% 100%}
+.tile.big .tile-pix{min-height:0;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:.4rem .6rem;padding:1rem 1.2rem 1rem .5rem;align-items:stretch}
 .tile.big .tile-pix img{width:100%;height:100%;aspect-ratio:auto;object-position:50% 50%;min-height:0}
 .tile.big .tile-pix img:first-child{grid-row:1/3}
 .tile.sm .tile-pix{padding:.9rem 1rem .9rem .3rem}
@@ -1244,7 +1244,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.022em}
     </div>
     <p class="wordmark" aria-hidden="true">Northern Suppliers</p>
     <div class="ftr-base">
-      <p>&copy; <span id="year">2026</span> Northern Suppliers Pty Ltd. Mareeba and Atherton, Queensland. <span class="stamp">Site updated 16 Dec 2026, 9:07 am</span></p>
+      <p>&copy; <span id="year">2026</span> Northern Suppliers Pty Ltd. Mareeba and Atherton, Queensland. <span class="stamp">Site updated 16 Dec 2026, 9:13 am</span></p>
       <details class="privacy" id="privacy">
         <summary>Privacy</summary>
         <p>When you send an enquiry, we get what you typed (name, phone, email, message, any attachment) and use it only to reply. We keep it with our normal business records. We never sell or share it, and we don't add you to a mailing list.</p>
