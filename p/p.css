@@ -1,0 +1,18 @@
+@font-face{font-family:"NSAmp";src:local("Arial"),local("Helvetica Neue"),local("Helvetica"),local("Roboto"),local("Liberation Sans");unicode-range:U+26}
+@font-face{font-family:"Archivo";src:url(../fonts/archivo-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:#081b42;color:#f4f8ff;font:17px/1.6 "NSAmp","Archivo","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#ffcb5c}.w{max-width:1080px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+header{background:#071735;border-bottom:1px solid rgba(255,255,255,.1)}header .w{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:68px}
+.brand{display:flex;align-items:center;gap:.7rem;color:#fff;text-decoration:none;font-weight:700;font-size:1.1rem}.brand img{border-radius:50%}
+.all{font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+main{padding:clamp(1.5rem,4vw,3rem) 0}.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#1a4a9e;border-radius:16px;overflow:hidden}
+.ph{background:#fff;display:grid;place-items:center;min-height:280px}.ph img{width:100%;height:auto;display:block}.ph span{color:#51607f;padding:2rem;text-align:center}
+.t{padding:clamp(1.3rem,3vw,2.4rem);display:grid;gap:.9rem;align-content:start}.cat{margin:0;font-weight:600}.cat a{text-decoration:none}
+h1{margin:0;font-size:clamp(1.6rem,3.4vw,2.2rem);line-height:1.1;letter-spacing:-.02em}.d{margin:0;font-size:1.1rem;color:#cbd8f3}
+.pk{margin:0}.pk a{font-weight:600}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);border-top:1px solid #3a66b8}dt,dd{margin:0;padding:.6rem 0;border-bottom:1px solid #3a66b8}dt{color:#cbd8f3;padding-right:1.5rem}dd{font-weight:600;overflow-wrap:anywhere}
+.go{justify-self:start;background:#f0a81a;color:#1b1300;font-weight:600;text-decoration:none;padding:.95rem 1.6rem;border-radius:10px;min-height:54px;display:inline-flex;align-items:center}.go:hover{background:#ffd166}
+.f{margin:0;color:#cbd8f3;font-size:.95rem}.s{margin:0;display:grid;gap:.1rem}.s a{color:#fff;font-weight:600;text-decoration:none}
+footer{padding:1.5rem 0 2.5rem;color:#cbd8f3;font-size:.95rem}
+:focus-visible{outline:3px solid #f0a81a;outline-offset:3px;border-radius:6px}
+@media (max-width:760px){.card{grid-template-columns:minmax(0,1fr)}}

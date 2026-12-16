@@ -847,6 +847,17 @@ h1,h2,h3{font-weight:700;letter-spacing:-.022em}
 .shared-msg{color:var(--gold-ink);font-size:.95rem;padding-top:.8rem}
 .shared-msg:empty{display:none}
 #qv-share{justify-self:start}
+
+/* ===== Pack-size switch, robot parts link, recent orders, add to home screen ===== */
+.qv-packs{display:grid;gap:.45rem}
+.qv-packs > span{font-weight:600;font-size:.95rem;color:var(--muted)}
+.qv-more{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;align-items:center}
+.palt{all:unset;cursor:pointer;justify-self:start;font-size:.9rem;font-weight:600;color:var(--link);padding-block:.4rem}
+.palt:hover{text-decoration:underline}
+.palt:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+#order-list{display:grid;gap:.5rem}
+#install-how{color:var(--muted);font-size:1rem}
+#install-how .btn{margin-top:.5rem}
 </style>
 </head>
 <body>
@@ -1058,6 +1069,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.022em}
             <div class="perk"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><div><h3>Trade prices</h3><p>On the full range.</p></div></div>
             <div class="perk"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></span><div><h3>One monthly invoice</h3><p>Buy at either store.</p></div></div>
             <div class="perk"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span><div><h3>Free Friday delivery</h3><p>Mareeba and Atherton. Order by Thursday.</p></div></div>
+            <div class="perk" id="install" hidden><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17.5h2"/></svg></span><div><h3>Keep us on your phone</h3><div id="install-how"></div></div></div>
             <div class="perk"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5"/><path d="M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5"/><path d="M4 20v-4.5h4.5"/></svg></span><div><h3>Reorder in one tap</h3><p>Save your regular order in the order list and load it next time.</p></div></div>
           </div>
           <div class="steps">
@@ -1240,9 +1252,10 @@ h1,h2,h3{font-weight:700;letter-spacing:-.022em}
       <p class="qv-cat" id="qv-cat"></p>
       <h2 id="qv-name"></h2>
       <p class="qv-desc" id="qv-desc"></p>
+      <div class="qv-packs" id="qv-packs" hidden></div>
       <dl class="qv-specs" id="qv-specs"></dl>
       <div class="qv-buy" id="qv-buy"></div>
-      <button type="button" class="linkbtn" id="qv-share">Copy link to this product</button>
+      <div class="qv-more"><button type="button" class="btn btn-quiet btn-sm" id="qv-parts" hidden>Parts for this robot</button><button type="button" class="linkbtn" id="qv-share">Copy link to this product</button></div>
       <p class="fine">We confirm price and stock before you collect.</p>
     </div>
   </div>
@@ -1272,6 +1285,8 @@ h1,h2,h3{font-weight:700;letter-spacing:-.022em}
       <small class="usual-msg" id="usual-msg" role="status"></small>
       <div class="usuals-h" id="usuals-h" hidden><b>Saved orders</b><span>Kept on this device</span></div>
       <div id="usual-list"></div>
+      <div class="usuals-h" id="orders-h" hidden><b>Recent orders</b><span>Kept on this device</span></div>
+      <div id="order-list"></div>
     </div>
   </div>
   <div class="drawer-foot">
@@ -1327,11 +1342,11 @@ h1,h2,h3{font-weight:700;letter-spacing:-.022em}
     </div>
     <p class="wordmark" aria-hidden="true">Northern Suppliers</p>
     <div class="ftr-base">
-      <p>&copy; <span id="year">2026</span> Northern Suppliers Pty Ltd. Mareeba and Atherton, Queensland. <span class="stamp">Site updated 16 Dec 2026, 9:47 am</span></p>
+      <p>&copy; <span id="year">2026</span> Northern Suppliers Pty Ltd. Mareeba and Atherton, Queensland. <span class="stamp">Site updated 16 Dec 2026, 10:01 am</span></p>
       <details class="privacy" id="privacy">
         <summary>Privacy</summary>
         <p>When you send an enquiry, we get what you typed (name, phone, email, message, any attachment) and use it only to reply. We keep it with our normal business records. We never sell or share it, and we don't add you to a mailing list.</p>
-        <p>Your order list, saved orders and recently ordered products stay in your own browser until you send them. No advertising cookies.</p>
+        <p>Your order list, saved orders and recent orders stay in your own browser until you send them. No advertising cookies.</p>
         <p>Questions: admin@northernsuppliers.net.au or (07) 4092 2392.</p>
       </details>
     </div>
@@ -1554,6 +1569,10 @@ h1,h2,h3{font-weight:700;letter-spacing:-.022em}
   var BYPID={},LABELIDX={};
   function labelFor(p){ return p.name+' ('+p.desc+') SKU '+p.sku+(p.pid?' ID '+p.pid:''); }
   PRODUCTS.forEach(function(p,i){ if(p.pid) BYPID[p.pid]=i; LABELIDX[labelFor(p)]=i; });
+  var SIB={};
+  (function(){ var g={}; PRODUCTS.forEach(function(p,i){ var k=p.name+'|'+(p.brand||'')+'|'+p.type; (g[k]=g[k]||[]).push(i); });
+    Object.keys(g).forEach(function(k){ var a=g[k]; if(a.length<2||a.length>6) return; var seen={},ok=true; a.forEach(function(i){ var d=PRODUCTS[i].desc; if(seen[d]) ok=false; seen[d]=1; }); if(ok) a.forEach(function(i){ SIB[i]=a; }); }); })();
+  function altHtml(i){ var a=SIB[i]; if(!a) return ''; var o=a.filter(function(j){ return j!==i; }); return '<button type="button" class="palt" data-qv="'+(o.length===1?o[0]:i)+'">'+(o.length===1?'Also: '+esc(PRODUCTS[o[0]].desc):o.length+' other pack sizes')+'</button>'; }
   function big(p){ return p.img?p.img.replace('/t/','/'):''; }
   function mid(p){ return p.img?p.img.replace('/t/','/m/'):''; }
 
@@ -1658,6 +1677,8 @@ h1,h2,h3{font-weight:700;letter-spacing:-.022em}
     $('qv-desc').textContent=p.desc;
     $('qv-specs').innerHTML=(p.brand?'<dt>Brand</dt><dd>'+esc(p.brand)+'</dd>':'')+'<dt>Type</dt><dd>'+esc(p.type)+'</dd><dt>SKU</dt><dd>'+esc(p.sku)+'</dd>'+(p.pid?'<dt>Product ID</dt><dd>'+esc(p.pid)+'</dd>':'')+specRows(p.pid);
     paintQvBuy();
+    var sib=SIB[i],pk=$('qv-packs'); pk.hidden=!sib; pk.innerHTML=sib?'<span>Pack size</span><div class="mopts">'+sib.map(function(j){ return '<button type="button" class="mopt" data-qv="'+j+'" aria-pressed="'+(j===i)+'">'+esc(PRODUCTS[j].desc)+'</button>'; }).join('')+'</div>':'';
+    var fk=robotFam(p),pb=$('qv-parts'); pb.hidden=!fk; pb.setAttribute('data-partsfor',fk||'');
     var shb=$('qv-share'); if(shb){ shb.hidden=!p.pid; shb.textContent=coarseShare?'Share this product':'Copy link to this product'; }
     if(!qv.open){ root.classList.add('lock'); qv.showModal(); dlgOpened(); }
     track('quick_view',{product:p.name});
@@ -1722,7 +1743,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.022em}
   function rowHtml(i,terms){
     var p=PRODUCTS[i];
     return '<div class="prow"><button type="button" class="pthumb'+(p.img?'':' ph')+'" data-qv="'+i+'" aria-label="View '+esc(p.name)+'">'+(p.img?'<img src="'+esc(p.img)+'" alt="" loading="lazy" decoding="async" width="68" height="68">':icon(p.cat))+'</button>'+
-      '<div class="pmain"><button type="button" class="pname" data-qv="'+i+'">'+hl(p.name,terms)+'</button><span class="pdesc">'+hl(p.desc,terms)+'</span></div>'+
+      '<div class="pmain"><button type="button" class="pname" data-qv="'+i+'">'+hl(p.name,terms)+'</button><span class="pdesc">'+hl(p.desc,terms)+'</span>'+altHtml(i)+'</div>'+
       '<div class="pmeta"><span>'+(p.brand?hl(p.brand,terms):'&ndash;')+'</span><span>'+esc(p.type)+'</span></div>'+
       '<div class="pcodes"><span>SKU<code>'+hl(p.sku,terms)+'</code></span>'+(p.pid?'<span>ID<code>'+hl(String(p.pid),terms)+'</code></span>':'')+'</div>'+
       ctlw(i)+'</div>';
@@ -2228,6 +2249,66 @@ h1,h2,h3{font-weight:700;letter-spacing:-.022em}
   window.addEventListener('hashchange',function(){ if(!openFromHash()) listFromHash(); });
   paintAgain(); if(location.hash) paintMatch(); else idle(paintMatch);
   setTimeout(function(){ if(!openFromHash()) listFromHash(); },0);
+
+  /* ================= Pack-size switch, robot parts link, recent orders, add to home screen ================= */
+  function robotFam(p){ if(!p||p.type!=='Dolphin pool cleaners') return null; for(var k=0;k<FAMS.length;k++){ if(FAMS[k][2]&&FAMS[k][2].test(p.name)&&famIdx[FAMS[k][0]].length) return FAMS[k][0]; } return null; }
+  $('qv-parts').addEventListener('click',function(){
+    var key=this.getAttribute('data-partsfor'); if(!key) return;
+    qv.close(); afterDlg(function(){ if(!$('fams').children.length) paintFams(); pickFam(key,true); });
+  });
+
+  /* RECENT ORDERS: the last six lists sent from this browser, each ready to reorder. */
+  var orders=[]; try{ orders=JSON.parse(localStorage.getItem('ns-orders')||'[]'); if(!Array.isArray(orders)) orders=[]; }catch(e){ orders=[]; }
+  orders=orders.filter(function(o){ return o&&Array.isArray(o.items)&&o.items.length&&o.t; }).slice(0,6);
+  var orderAsk=-1;
+  function loadItems(items,merge){
+    if(!merge) cart=[];
+    items.forEach(function(c){ if(!c||typeof c.name!=='string') return; var n=Math.max(1,parseInt(c.qty,10)||1); setQty(c.name,(merge?qtyOf(c.name):0)+n); });
+    orderAsk=-1; render(); bump(); var body=drawer.querySelector('.drawer-body'); if(body) body.scrollTop=0;
+  }
+  function orderDay(t){ var d=new Date(t); return longDate(new Date(d.getTime()+d.getTimezoneOffset()*60000+36000000)); }
+  function paintOrders(){
+    var list=$('order-list'); if(!list) return;
+    $('orders-h').hidden=!orders.length;
+    if(orders.length) $('usuals').hidden=false;
+    list.innerHTML=orders.map(function(o,i){
+      var n=o.items.length;
+      var act=orderAsk===i?'<div class="ask"><span>Your list already has items in it.</span><button type="button" class="add" data-oact="replace" data-o="'+i+'">Replace it</button><button type="button" class="add" data-oact="merge" data-o="'+i+'">Add to it</button><button type="button" class="txt" data-oact="cancel">Cancel</button></div>'
+        :'<div class="usual-act"><button type="button" class="add" data-oact="load" data-o="'+i+'">Reorder</button></div>';
+      return '<div class="usual"><div><b>'+esc(orderDay(o.t))+'</b><small>'+n+(n===1?' line':' lines')+(o.store?', '+esc(o.store):'')+'</small></div>'+act+'</div>';
+    }).join('');
+  }
+  hooks.push(paintOrders);
+  $('sendorder').addEventListener('click',function(){
+    if(!cart.length) return;
+    var items=cart.map(function(c){ return {name:c.name,qty:c.qty}; });
+    if(orders[0]&&JSON.stringify(orders[0].items)===JSON.stringify(items)){ orders[0].t=Date.now(); orders[0].store=pickStore; }
+    else orders.unshift({t:Date.now(),store:pickStore,items:items});
+    orders=orders.slice(0,6);
+    try{ localStorage.setItem('ns-orders',JSON.stringify(orders)); }catch(e){}
+  });
+  drawer.addEventListener('close',function(){ orderAsk=-1; });
+
+  /* ADD TO HOME SCREEN: offered when the browser allows it; iPhones get the two taps spelled out. */
+  var installEvt=null,isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent),standalone=!!((window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||navigator.standalone);
+  function paintInstall(){
+    var el=$('install'); if(!el) return;
+    var show=!standalone&&(installEvt||isIOS); el.hidden=!show;
+    if(show) $('install-how').innerHTML=installEvt?'Opens like an app, straight to your order list.<br><button type="button" class="btn btn-gold btn-sm" id="install-btn">Add to home screen</button>':'In Safari, tap the Share button, then “Add to Home Screen”.';
+  }
+  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); installEvt=e; paintInstall(); });
+  window.addEventListener('appinstalled',function(){ installEvt=null; standalone=true; paintInstall(); track('app_installed'); });
+  paintInstall();
+
+  document.addEventListener('click',function(e){
+    var t=e.target.closest&&e.target.closest('[data-oact],#install-btn'); if(!t) return;
+    if(t.id==='install-btn'){ if(installEvt){ installEvt.prompt(); installEvt=null; paintInstall(); } return; }
+    var a=t.getAttribute('data-oact'),oi=+t.getAttribute('data-o'),o=orders[oi];
+    if(a==='load'&&o){ if(cart.length){ orderAsk=oi; paintOrders(); var b=$('order-list').querySelector('.ask button'); if(b) b.focus(); } else loadItems(o.items,false); }
+    else if(a==='replace'&&o) loadItems(o.items,false);
+    else if(a==='merge'&&o) loadItems(o.items,true);
+    else { orderAsk=-1; paintOrders(); }
+  });
 
   renderCats(); render(); renderList();
   navApplying=false; if(LISTRE.test(location.hash)){ applyHash(false); setTimeout(toResults,0); }

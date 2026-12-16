@@ -156,5 +156,6 @@ def main():
     json.dump(log, open(logp, 'w'), indent=0, sort_keys=True)
     print(sum(1 for p in P if p.get('img')), 'of', len(P), 'have photos')
     if out: xlsx(P, out)
+    import pages; pages.build(P)
 
 if __name__ == '__main__': main()
