@@ -1219,6 +1219,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.022em}
             <select id="f-topic" name="topic"><option>Click and collect order</option><option>Product or price quote</option><option>Pool servicing, clean or repair</option><option>Dolphin pool cleaners</option><option>Call me back</option><option>Trade account question</option><option>Special order</option><option>Delivery</option><option>Something else</option></select>
           </div>
         </div>
+        <div class="field"><label for="f-po">Purchase order number <i>(optional)</i></label><input id="f-po" name="po_number" autocomplete="off" maxlength="40" placeholder="If your business uses PO numbers"></div>
         <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required placeholder="What do you need, how many, and when?" aria-describedby="e-msg"></textarea><small class="err" id="e-msg" role="alert"></small></div>
         <div class="field"><label for="f-file">Attach a list or photo <i>(optional)</i></label><input id="f-file" name="attachment" type="file" accept=".pdf,.jpg,.jpeg,.png,.xlsx,.csv,.doc,.docx"></div>
         <label class="check" for="f-trade"><input type="checkbox" id="f-trade" name="trade_account" value="yes"> <span>I have a trade account</span></label>
@@ -1342,7 +1343,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.022em}
     </div>
     <p class="wordmark" aria-hidden="true">Northern Suppliers</p>
     <div class="ftr-base">
-      <p>&copy; <span id="year">2026</span> Northern Suppliers Pty Ltd. Mareeba and Atherton, Queensland. <span class="stamp">Site updated 16 Dec 2026, 10:19 am</span></p>
+      <p>&copy; <span id="year">2026</span> Northern Suppliers Pty Ltd. Mareeba and Atherton, Queensland. <span class="stamp">Site updated 16 Dec 2026, 10:20 am</span></p>
       <details class="privacy" id="privacy">
         <summary>Privacy</summary>
         <p>When you send an enquiry, we get what you typed (name, phone, email, message, any attachment) and use it only to reply. We keep it with our normal business records. We never sell or share it, and we don't add you to a mailing list.</p>
@@ -1497,7 +1498,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.022em}
       }
       var topic=v('f-topic'),store=v('f-collect');
       var subject='Website enquiry: '+topic+' ('+store+')';
-      var body='Name: '+name+'\n'+(v('f-biz')?'Business: '+v('f-biz')+'\n':'')+'Phone: '+(v('f-phone')||'-')+'\nEmail: '+email+'\nStore: '+store+'\nTrade account: '+($('f-trade').checked?'yes':'no')+'\nEnquiry: '+topic+($('f-file').files.length?'\nAttachment to follow by email: '+$('f-file').files[0].name:'')+'\n\n'+msg;
+      var body='Name: '+name+'\n'+(v('f-biz')?'Business: '+v('f-biz')+'\n':'')+(v('f-po')?'PO number: '+v('f-po')+'\n':'')+'Phone: '+(v('f-phone')||'-')+'\nEmail: '+email+'\nStore: '+store+'\nTrade account: '+($('f-trade').checked?'yes':'no')+'\nEnquiry: '+topic+($('f-file').files.length?'\nAttachment to follow by email: '+$('f-file').files[0].name:'')+'\n\n'+msg;
       track('form_submit',{topic:topic,store:store});
       var mail='mailto:admin@northernsuppliers.net.au?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
       $('sent-text').textContent='To: admin@northernsuppliers.net.au\nSubject: '+subject+'\n\n'+body;

@@ -144,6 +144,7 @@ tr.blank td{height:11mm}
         <div><dt>Phone</dt><dd class="big" id="s-phone" contenteditable="true"></dd></div>
         <div><dt>Business</dt><dd id="s-biz" contenteditable="true"></dd></div>
         <div><dt>Email</dt><dd id="s-email" contenteditable="true"></dd></div>
+        <div><dt>PO number</dt><dd class="big" id="s-po" contenteditable="true"></dd></div>
         <div><dt>Trade account</dt><dd id="s-trade" contenteditable="true"></dd></div>
         <div><dt>Received</dt><dd id="s-date" contenteditable="true"></dd></div>
       </dl>
@@ -184,8 +185,8 @@ tr.blank td{height:11mm}
     'mareeba':{name:'Mareeba',addr:'80-88 Byrnes Street, Mareeba',phone:'(07) 4092 2392'},
     'atherton':{name:'Atherton',addr:'33 Mabel Street, Atherton',phone:'(07) 4091 7900'}
   };
-  var FIELD=/^(name|business|phone|email|store|trade account|trade_account|enquiry|topic|about|attachment to follow by email|attachment|message)\s*:\s*(.*)$/i;
-  var KEY={'name':'name','business':'biz','phone':'phone','email':'email','store':'store','trade account':'trade','trade_account':'trade','enquiry':'topic','topic':'topic','about':'topic','attachment to follow by email':'file','attachment':'file'};
+  var FIELD=/^(name|business|po number|po_number|purchase order number|purchase order|po|phone|email|store|trade account|trade_account|enquiry|topic|about|attachment to follow by email|attachment|message)\s*:\s*(.*)$/i;
+  var KEY={'name':'name','business':'biz','po number':'po','po':'po','po_number':'po','purchase order':'po','purchase order number':'po','phone':'phone','email':'email','store':'store','trade account':'trade','trade_account':'trade','enquiry':'topic','topic':'topic','about':'topic','attachment to follow by email':'file','attachment':'file'};
 
   /* "Name (pack details) SKU 123 ID 456" -> parts. Typed-in items have no SKU and come through whole. */
   function parseItem(rest){
@@ -277,7 +278,7 @@ tr.blank td{height:11mm}
     var st=STORES[String(d.store).toLowerCase()];
     if(st){ set('s-storename',(isOrder?'Collect from ':'For ')+st.name); set('s-store1',st.addr); set('s-store2',st.phone); }
     else{ set('s-storename',has?'Store not chosen yet':'Store:'); set('s-store1','Mareeba '+STORES.mareeba.phone); set('s-store2','Atherton '+STORES.atherton.phone); }
-    set('s-name',d.name); set('s-phone',d.phone&&d.phone!=='-'?d.phone:''); set('s-biz',d.biz); set('s-email',d.email);
+    set('s-name',d.name); set('s-phone',d.phone&&d.phone!=='-'?d.phone:''); set('s-biz',d.biz); set('s-email',d.email); set('s-po',d.po);
     set('s-trade',d.trade?(/^y/i.test(d.trade)?'Yes':'No'):'');
     set('s-date',has?(d.date||today()):'');
     rows.textContent='';
@@ -290,7 +291,7 @@ tr.blank td{height:11mm}
     $('status').textContent=!text.trim()?'':(has?(n?'Found '+n+(n===1?' product':' products')+' for '+(d.name||'this customer')+'.':'No product lines found. This looks like a general enquiry.'):'Couldn’t find an order in that text. Copy the whole email and paste again.');
   }
 
-  var EXAMPLE='Name: Sam Example\nBusiness: Example Cafe\nPhone: 0400 000 000\nEmail: sam@example.com\nStore: Mareeba\nTrade account: yes\nEnquiry: Click and collect order\n\nORDER FOR COLLECTION (Mareeba)\n2 x Avanti apple wedger (Each, red) SKU 12599 ID 129387\n1 x Avanti garlic press rocker (Each) SKU 12594 ID 132539\n6 x Paper towel rolls, any brand\n\nNotes: Collecting Friday morning. Please call if anything is out of stock.';
+  var EXAMPLE='Name: Sam Example\nBusiness: Example Cafe\nPO number: PO-1042\nPhone: 0400 000 000\nEmail: sam@example.com\nStore: Mareeba\nTrade account: yes\nEnquiry: Click and collect order\n\nORDER FOR COLLECTION (Mareeba)\n2 x Avanti apple wedger (Each, red) SKU 12599 ID 129387\n1 x Avanti garlic press rocker (Each) SKU 12594 ID 132539\n6 x Paper towel rolls, any brand\n\nNotes: Collecting Friday morning. Please call if anything is out of stock.';
 
   $('src').addEventListener('input',draw);
   $('print').addEventListener('click',function(){ window.print(); });
