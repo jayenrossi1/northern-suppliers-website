@@ -1343,7 +1343,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.022em}
     </div>
     <p class="wordmark" aria-hidden="true">Northern Suppliers</p>
     <div class="ftr-base">
-      <p>&copy; <span id="year">2026</span> Northern Suppliers Pty Ltd. Mareeba and Atherton, Queensland. <span class="stamp">Site updated 16 Dec 2026, 12:24 pm</span></p>
+      <p>&copy; <span id="year">2026</span> Northern Suppliers Pty Ltd. Mareeba and Atherton, Queensland. <span class="stamp">Site updated 17 Dec 2026, 8:45 am</span></p>
       <details class="privacy" id="privacy">
         <summary>Privacy</summary>
         <p>When you send an enquiry, we get what you typed (name, phone, email, message, any attachment) and use it only to reply. We keep it with our normal business records. We never sell or share it, and we don't add you to a mailing list.</p>
@@ -1407,10 +1407,15 @@ h1,h2,h3{font-weight:700;letter-spacing:-.022em}
   }
   var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
   function longDate(d){ return DAYS[d.getDay()]+' '+d.getDate()+' '+MONTHS[d.getMonth()]; }
+  /* Dated notices shown beside the store cards (Queensland dates, inclusive). On a public holiday the "closed today" line wins. */
+  var NOTES=[{from:'2026-12-17',to:'2026-12-24',html:'Christmas hours: both stores are closed <b>Christmas Day</b>, Friday 25 December, and <b>New Year\u2019s Day</b>, Friday 1 January.'},
+             {from:'2026-12-29',to:'2026-12-31',html:'Both stores are closed <b>New Year\u2019s Day</b>, Friday 1 January.'}];
   function paintNotice(){
     var n=$('notice'); if(!n) return;
-    var up=upcomingHolidays(1)[0];
-    if(up&&up.days<=7){ n.hidden=false; n.innerHTML=(up.days===0?'Both stores are <b>closed today</b> for '+esc(up.name)+'. Leave a message and we will call you back when we reopen.':'Both stores are closed on <b>'+longDate(up.date)+'</b> for '+esc(up.name)+'. Order by the day before if you need it for the long weekend.'); }
+    var up=upcomingHolidays(1)[0],today=ymd(qldNow()),note=null;
+    NOTES.forEach(function(x){ if(!note&&today>=x.from&&today<=x.to) note=x.html; });
+    if(note&&!(up&&up.days===0)){ n.hidden=false; n.innerHTML=note; }
+    else if(up&&up.days<=7){ n.hidden=false; n.innerHTML=(up.days===0?'Both stores are <b>closed today</b> for '+esc(up.name)+'. Leave a message and we will call you back when we reopen.':'Both stores are closed on <b>'+longDate(up.date)+'</b> for '+esc(up.name)+'. Order by the day before if you need it for the long weekend.'); }
     else n.hidden=true;
     var list=$('holidays'); if(list){ list.innerHTML=upcomingHolidays(5).map(function(h){ return '<li><b>'+longDate(h.date)+'</b><span>'+esc(h.name)+'</span></li>'; }).join(''); }
   }
