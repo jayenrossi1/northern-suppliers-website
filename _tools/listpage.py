@@ -28,7 +28,9 @@ def build(out):
     def row(n, p):
         q = batch.search_words(p); bc = BAR.get(str(p['pid']), '')
         meta = ' · '.join(x for x in [p.get('desc') or '', 'SKU ' + p['sku'] if p.get('sku') else ''] if x)
-        b = f'<a class="b2" href="{E(G + quote_plus(bc))}" target="_blank" rel="noopener">Barcode</a>' if bc else '<span class="b2 off"></span>'
+        pw = batch.part_words(p)
+        b = (f'<a class="b2" href="{E(G + quote_plus(bc))}" target="_blank" rel="noopener">Barcode</a>' if bc
+             else f'<a class="b2" href="{E(G + quote_plus(pw))}" target="_blank" rel="noopener">Part no.</a>' if pw else '<span class="b2 off"></span>')
         return (f'<li id="p{p["pid"]}"><input type="checkbox" id="c{p["pid"]}" aria-label="Photo found for {E(p["name"])}">'
                 f'<i>{n}</i><div><b>{E(p["name"])}</b><small>{E(meta)}</small><code>{E(q)}</code></div>'
                 f'<a class="b1" href="{E(G + quote_plus(q))}" target="_blank" rel="noopener">Search</a>{b}'

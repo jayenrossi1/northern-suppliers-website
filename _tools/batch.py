@@ -77,18 +77,38 @@ CODE_BRANDS = ['Bakemaster', 'Avanti', 'Pyrolux', 'Scanpan', 'Typhoon', 'Chasseu
 def search_words(p):
     """Words to paste into Google Images so the exact product comes up first: brand, maker's code, name, colour."""
     brand = p.get('brand') or ''; name = p['name']; sku = (p.get('sku') or '').strip(); desc = (p.get('desc') or '').lower()
+    over = _overrides().get(str(p['pid']))          # hand-written words for products the rules below search badly
+    if over: return over
     rest = name[len(brand):].strip(' -,') if brand and name.lower().startswith(brand.lower()) else name
     rest = re.sub(r'\bPC\b', 'perfect crust', rest)
     col = next((c for c in COLOURS if re.search(r'(^|, )' + c + r'(,|$)', desc) and c not in name.lower()), '')
     if p['type'] == 'Dolphin parts and accessories':
-        return ' '.join(x for x in ['Maytronics Dolphin', sku, re.sub(r'^Dolphin ', '', name), 'spare part'] if x)
+        # the maker's part number does the finding; shop listings drop the -ASSY / -EX / -DIY endings and our model shorthand
+        num = re.sub(r'-(ASSY|EX|DIY)$', '', sku)
+        words = re.sub(r'^Dolphin ', '', name)
+        words = re.sub(r'\b(assembly|EX|Diag|Dyn|2010|basic|C\. Gr6|kit|2\.5H|LED)\b', ' ', words)
+        words = re.sub(r'[,/]', ' ', words)
+        return ' '.join(('Maytronics ' + num + ' ' + words).split())
     if brand == 'Victorinox':
         code = re.sub(r'\.C1$', '', sku)
         return ' '.join(x for x in ['Victorinox', code if re.match(r'^\d\.\d{4}', code) else '', rest, col] if x)
     if brand == 'Paw':
-        return name.replace(',', '') + ' paper napkins'
+        return ' '.join(x for x in ['PAW lunch napkin 33x33', name.split(',')[-1].strip(), col] if x)
     code = sku if brand in CODE_BRANDS and re.fullmatch(r'\d{4,6}', sku) else ''
     return ' '.join(x for x in [brand, code, rest, col] if x)
+
+_OVER = None
+def _overrides():
+    global _OVER
+    if _OVER is None:
+        fp = os.path.join(ROOT, '_tools', 'search_words.json')
+        _OVER = json.load(open(fp)) if os.path.exists(fp) else {}
+    return _OVER
+
+def part_words(p):
+    """Second search for Dolphin parts: the exact part number in quotes."""
+    sku = (p.get('sku') or '').strip()
+    return '"' + re.sub(r'-(ASSY|EX|DIY)$', '', sku) + '" Maytronics' if p['type'] == 'Dolphin parts and accessories' and sku else ''
 
 def xlsx(P, out):
     import openpyxl
@@ -113,6 +133,8 @@ def xlsx(P, out):
           c = ws.cell(row=n + 1, column=6); c.hyperlink = G + quote_plus(q); c.font = link
           if bc:
               c = ws.cell(row=n + 1, column=7); c.hyperlink = G + quote_plus(bc); c.font = link
+          elif part_words(p):
+              c = ws.cell(row=n + 1, column=7); c.value = 'Part no.'; c.hyperlink = G + quote_plus(part_words(p)); c.font = link
       for c in ws[1]: c.font = Font(bold=True, color='FFFFFF'); c.fill = PatternFill('solid', fgColor='0B2A5C'); c.alignment = Alignment(wrap_text=True, vertical='center')
       for col, w in zip('ABCDEFGHIJK', [6, 10, 24, 52, 58, 12, 12, 30, 16, 12, 8]): ws.column_dimensions[col].width = w
       ws.row_dimensions[1].height = 32
